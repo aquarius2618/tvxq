@@ -197,7 +197,7 @@ const jsonp=u=>new Promise((res,rej)=>{
   s.src=u+(u.includes('?')?'&':'?')+'callback='+cb;document.head.append(s);
 });
 const amTitle=t=>String(t).replace(/\s*\/?\s*-\s*(Full|Long)\s*Version\s*-?\s*$/i,'')
-  .replace(/\s*\(Re-?recording version\)\s*$/i,'').replace(/\s*\[[^\]]*Version\]\s*$/i,'').replace(/\s*-\s*\d{4}\s*Version\s*-\s*$/i,'').trim()||t;
+  .replace(/\s*\(Re-?recording version\)\s*$/i,'').replace(/\s*\[[^\]]*Version\]\s*$/i,'').replace(/\s*-\s*\d{4}\s*Version\s*-\s*$/i,'').replace(/(\s*[(\[](Live|Rearranged|New Ver\.?|Studio Ver\.?)[)\]])+\s*$/i,'').trim()||t;
 async function appleSongs(keys){
   // keys: '국가:토큰' (국가가 비면 jp). 국가별로 따로 조회해야 그 나라 제목(예: 한국 스토어 → 풍선)으로 받아요
   const by={};for(const k of keys){const i=k.indexOf(':');(by[k.slice(0,i)]??=[]).push(k.slice(i+1))}
