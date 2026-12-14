@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1초 동방신기</title>
+<meta name="description" content="유튜브 재생목록으로 즐기는 동방신기 1초 노래 맞히기 게임">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf4ef,#14080b);--ink:light-dark(#22090f,#f8ecea);--soft:light-dark(#7a5a60,#c9aeb2);--red:light-dark(#c4122f,#e5334d);--red2:light-dark(#8e0b21,#a8122b);--card:light-dark(#ffffff,#22111a);--line:light-dark(#ecdcd6,#3a2229);--ok:light-dark(#1d7a4a,#4fd08c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:10px 16px;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:var(--red);border-color:var(--red);color:#fff}
+.wrap{max-width:620px;margin:0 auto;padding:0 18px 48px}
+[hidden]{display:none!important}
+header{background:linear-gradient(160deg,var(--red),var(--red2));color:#fff;padding:28px 18px 34px;text-align:center}
+header h1{font:400 clamp(38px,9vw,52px)/1.05 "Black Han Sans",sans-serif;margin:0}
+header p{margin:8px 0 0;opacity:.9}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}
+.box h3,.opt h3{font-size:15px;margin:0 0 8px}
+textarea{width:100%;min-height:92px;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);resize:vertical}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.row.l{justify-content:flex-start}
+#list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;max-height:340px;overflow:auto}
+#list li{display:flex;gap:8px;align-items:center}
+#list input{flex:1;font-size:16px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+#list button{min-width:44px;padding:0;font-weight:400;color:var(--soft)}
+.note{color:var(--soft);font-size:14px;margin:10px 0 0}
+.opt{margin-top:16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{flex:1 1 auto;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;cursor:pointer;white-space:nowrap}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+#start{width:100%;margin-top:20px;font-size:18px;min-height:54px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-weight:700}
+.bar .sc{background:var(--red);color:#fff;border-radius:99px;padding:4px 14px}
+.stage{position:relative;display:grid;place-items:center;margin:22px 0 8px}
+#disc{position:relative;width:min(60vw,220px);aspect-ratio:1;border-radius:50%;border:0;padding:0;
+ background:radial-gradient(circle,var(--bg) 0 7%,#fff 7.5% 20%,var(--red) 20.5% 32%,transparent 32.5%),repeating-radial-gradient(circle,#1a0a0e 0 2px,#2b1016 2px 4px);
+ box-shadow:0 18px 40px -12px rgba(140,10,30,.55),inset 0 0 0 6px #120609}
+#disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(130deg,rgba(255,255,255,.22),transparent 40%)}
+#disc.spin{animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#disc span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:400 22px "Black Han Sans",sans-serif;z-index:1}
+.ring{position:absolute;width:min(calc(60vw + 28px),248px);aspect-ratio:1;pointer-events:none}
+.ring circle{fill:none;stroke-width:5}
+#rp{stroke:var(--red);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.st{text-align:center;color:var(--soft);min-height:26px;margin:4px 0 0}
+#ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+#ch button{min-height:64px;line-height:1.3;word-break:keep-all}
+#ch button.y{background:var(--ok);border-color:var(--ok);color:#fff}
+#ch button.n{background:var(--red2);border-color:var(--red2);color:#fff}
+#tx{display:flex;gap:8px;margin-top:20px}
+#tx input{flex:1;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+#fb{margin-top:18px;text-align:center}
+#fb .t{font:400 26px/1.2 "Black Han Sans",sans-serif}
+#fb .t.ok{color:var(--ok)}#fb .t.no{color:var(--red)}
+#fb .a{font-size:18px;font-weight:700;margin-top:4px}
+.tv{margin:26px auto 0;width:200px;text-align:center}
+.tv .scr{width:200px;height:200px;border-radius:14px;overflow:hidden;background:#000;transition:filter .4s}
+.tv.hide .scr{filter:blur(22px) brightness(.55)}
+.tv small{display:block;color:var(--soft);font-size:13px;margin-top:6px}
+#result h2{font:400 clamp(34px,8vw,48px)/1.1 "Black Han Sans",sans-serif;text-align:center;margin:28px 0 4px;color:var(--red)}
+#result .sub{text-align:center;color:var(--soft);margin:0}
+#log{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:6px}
+#log li{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+#log li b{white-space:nowrap}
+#log li.o b{color:var(--ok)}#log li.x b{color:var(--red)}
+@media(max-width:400px){#ch{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>1초 동방신기</h1><p>딱 1초 듣고 어떤 곡인지 맞혀 보세요.</p></header>
+<main class="wrap">
+
+<section id="setup">
+  <div class="box">
+    <h3>유튜브 재생목록 링크</h3>
+    <textarea id="src" placeholder="https://www.youtube.com/playlist?list=...&#10;영상 링크를 한 줄에 하나씩 넣어도 돼요"></textarea>
+    <div class="row l"><button class="pri" id="loadBtn">불러오기</button><button id="share" disabled>이 목록으로 링크 복사</button></div>
+    <ol id="list"></ol>
+    <p class="note" id="cnt">재생목록을 불러오면 영상 제목에서 곡 이름을 뽑아요. 틀린 제목은 눌러서 고칠 수 있어요.</p>
+  </div>
+  <div class="box">
+    <div class="opt" style="margin-top:0"><h3>어디를 들려줄까요?</h3><div class="seg">
+      <label><input type="radio" name="mode" value="rand" checked>곡 중간 랜덤</label>
+      <label><input type="radio" name="mode" value="start">영상 처음부터</label></div>
+      <p class="note">뮤직비디오는 앞부분에 연출 장면이 길어서 ‘랜덤’이 더 잘 맞아요.</p></div>
+    <div class="opt"><h3>듣는 길이</h3><div class="seg">
+      <label><input type="radio" name="len" value="0.5">0.5초</label>
+      <label><input type="radio" name="len" value="1" checked>1초</label>
+      <label><input type="radio" name="len" value="2">2초</label></div></div>
+    <div class="opt"><h3>답하는 방식</h3><div class="seg">
+      <label><input type="radio" name="ans" value="choice" checked>4지선다</label>
+      <label><input type="radio" name="ans" value="text">직접 입력</label></div></div>
+    <div class="opt"><h3>문제 수</h3><div class="seg">
+      <label><input type="radio" name="count" value="5">5</label>
+      <label><input type="radio" name="count" value="10" checked>10</label>
+      <label><input type="radio" name="count" value="20">20</label>
+      <label><input type="radio" name="count" value="999">전곡</label></div></div>
+    <button class="pri" id="start" disabled>재생목록을 먼저 불러와 주세요</button>
+  </div>
+</section>
+
+<section id="game" hidden>
+  <div class="bar"><span id="rd">1 / 10</span><span class="sc" id="sc">0점</span></div>
+  <div class="stage">
+    <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" stroke="var(--line)"/><circle id="rp" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="0 100"/></svg>
+    <button id="disc" aria-label="재생"><span id="dl">▶</span></button>
+  </div>
+  <p class="st" id="st"></p>
+  <div class="row">
+    <button id="again">다시 듣기</button>
+    <button id="hint">+1초 힌트 (2)</button>
+    <button id="pass">모르겠어요</button>
+  </div>
+  <div id="ch"></div>
+  <form id="tx" hidden><input id="ti" placeholder="곡 제목" autocomplete="off"><button class="pri">확인</button></form>
+  <div id="fb" hidden></div>
+  <div class="row" id="after" hidden>
+    <button id="full">정답 구간 5초 듣기</button>
+    <button class="pri" id="next">다음 문제</button>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <h2 id="fin">0점</h2><p class="sub" id="fins"></p>
+  <ol id="log"></ol>
+  <div class="row"><button id="redo" class="pri">한 번 더</button><button id="back">목록·설정 바꾸기</button></div>
+</section>
+
+<div class="tv" id="tv"><div class="scr"><div id="yt"></div></div><small id="tvn">유튜브 플레이어</small></div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const PRESET=["Hug","The Way U Are","믿어요","Tri-Angle","Rising Sun (순수)","Hi Ya Ya 여름날","\"O\"-정.반.합.","풍선","Love in the Ice","주문 - MIROTIC","Wrong Number","왜 (Keep Your Head Down)","이것만은 알고 가 (Before U Go)","Catch Me","Humanoids","Something","Spellbound","운명 (The Chance of Love)","평행선 (Love Line)","Truth","Rebel","오늘밤 (Moonlight Fantasy)","How Are You","Bolero","Purple Line","Begin","Stand by U"];
+const norm=s=>String(s).toLowerCase().replace(/[\s\-_.,!?'"“”‘’()（）\[\]~·:]/g,'');
+const opt=n=>document.querySelector(`input[name=${n}]:checked`).value;
+let songs=[],player=null,ytErr=null,order=[],round=0,total=10,score=0,cur=null,hints=0,answered=false,log=[],busy=false,timer=0,raf=0;
+
+/* ---------- 유튜브 플레이어 ---------- */
+const apiReady=new Promise(r=>{window.onYouTubeIframeAPIReady=r});
+const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.append(tag);
+const playerReady=apiReady.then(()=>new Promise(r=>{
+  player=new YT.Player('yt',{width:200,height:200,playerVars:{playsinline:1,rel:0,controls:1,disablekb:1},
+    events:{onReady:()=>r(),onError:e=>{ytErr=e.data}}});
+}));
+const state=()=>player&&player.getPlayerState?player.getPlayerState():-1;
+async function waitState(ok,ms){const t=Date.now();while(Date.now()-t<ms){if(ytErr!==null)return false;if(ok(state()))return true;await sleep(50)}return false}
+
+/* ---------- 링크 해석 ---------- */
+function parseInput(text){
+  const lists=[],vids=[];
+  for(const raw of text.split(/[\s,]+/)){
+    if(!raw)continue;
+    let u;try{u=new URL(raw.startsWith('http')?raw:'https://'+raw)}catch(e){if(/^[\w-]{11}$/.test(raw))vids.push(raw);continue}
+    const l=u.searchParams.get('list'),v=u.searchParams.get('v');
+    const m=u.pathname.match(/\/(?:shorts|embed|live)\/([\w-]{11})/)||(u.hostname.endsWith('youtu.be')&&u.pathname.match(/^\/([\w-]{11})/));
+    if(v)vids.push(v);else if(m)vids.push(m[1]);else if(l)lists.push(l);
+  }
+  return{lists,vids};
+}
+async function playlistIds(id){
+  await playerReady;ytErr=null;
+  player.cuePlaylist({listType:'playlist',list:id});
+  for(let i=0;i<120;i++){const p=player.getPlaylist&&player.getPlaylist();if(p&&p.length)return p;if(ytErr!==null)break;await sleep(100)}
+  return[];
+}
+function cleanTitle(t){
+  const q=t.match(/['‘’"“”「」『』]([^'‘’"“”「」『』]{1,60})['‘’"“”「」『』]/);
+  if(q)return q[1].trim();
+  return t.replace(/\b(TVXQ!?|Tohoshinki)\b|동방신기|東方神起/gi,'')
+    .replace(/\[[^\]]*\]|\((?:[^)]*(?:MV|M\/V|Audio|Official|Lyric|가사|Live)[^)]*)\)/gi,'')
+    .replace(/\b(Official\s*)?(Music\s*Video|MV|M\/V|Audio|Lyrics?|Visualizer)\b/gi,'')
+    .replace(/^[\s\-–_|:]+|[\s\-–_|:]+$/g,'').replace(/\s{2,}/g,' ').trim()||t;
+}
+async function fetchTitle(id){
+  const w=encodeURIComponent('https://www.youtube.com/watch?v='+id);
+  for(const u of[`https://www.youtube.com/oembed?url=${w}&format=json`,`https://noembed.com/embed?url=${w}`]){
+    try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();if(j.title)return j.title}catch(e){}
+  }
+  return null;
+}
+async function loadSongs(){
+  const text=$('#src').value.trim();if(!text)return;
+  try{localStorage.setItem('tvxq1s-src',text)}catch(e){}
+  const btn=$('#loadBtn');btn.disabled=true;$('#cnt').textContent='불러오는 중…';
+  const{lists,vids}=parseInput(text);let ids=[...vids];
+  for(const l of lists){$('#cnt').textContent='재생목록을 읽는 중…';ids.push(...await playlistIds(l))}
+  ids=[...new Set(ids)];
+  if(!ids.length){$('#cnt').textContent='영상을 찾지 못했어요. 공개(또는 일부 공개) 재생목록 링크인지 확인해 주세요.';btn.disabled=false;return}
+  songs=ids.map((id,i)=>({id,title:`곡 ${i+1}`,auto:true}));renderList();
+  let done=0;
+  const work=async()=>{while(done<songs.length){const s=songs[done++];const t=await fetchTitle(s.id);if(t&&s.auto){s.title=cleanTitle(t);s.raw=t}renderList()}};
+  await Promise.all(Array.from({length:6},work));
+  btn.disabled=false;renderList();
+}
+function renderList(){
+  const L=$('#list');L.innerHTML='';
+  songs.forEach((s,i)=>{
+    const li=document.createElement('li'),inp=document.createElement('input'),b=document.createElement('button');
+    inp.value=s.title;inp.title=s.raw||'';inp.setAttribute('aria-label','정답 제목');
+    inp.oninput=()=>{s.title=inp.value.trim()||s.title;s.auto=false};
+    b.textContent='✕';b.setAttribute('aria-label','빼기');b.onclick=()=>{songs.splice(i,1);renderList()};
+    li.append(inp,b);L.append(li);
+  });
+  if(songs.length)$('#cnt').textContent=`${songs.length}곡 준비됨 · 제목이 이상하면 눌러서 고쳐 주세요.`;
+  $('#start').disabled=songs.length<2;
+  $('#start').textContent=songs.length<2?'재생목록을 먼저 불러와 주세요':'시작하기';
+  $('#share').disabled=!songs.length;
+}
+$('#loadBtn').onclick=loadSongs;
+$('#share').onclick=async()=>{
+  const{lists,vids}=parseInput($('#src').value);
+  const q=lists.length?'list='+encodeURIComponent(lists[0]):'v='+encodeURIComponent(vids.join(','));
+  const url=location.origin+location.pathname+'?'+q;
+  try{await navigator.clipboard.writeText(url);$('#share').textContent='복사했어요!'}catch(e){$('#cnt').textContent=url}
+  setTimeout(()=>$('#share').textContent='이 목록으로 링크 복사',1800);
+};
+
+/* ---------- 게임 ---------- */
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function show(id){for(const s of['setup','game','result'])$('#'+s).hidden=s!==id;scrollTo({top:0})}
+function start(){
+  total=Math.min(+opt('count'),songs.length);order=shuffle(songs.map((_,i)=>i)).slice(0,total);
+  round=0;score=0;log=[];show('game');load();
+}
+$('#start').onclick=start;$('#redo').onclick=start;
+$('#back').onclick=()=>{stopClip();$('#tv').classList.remove('hide');$('#tvn').textContent='유튜브 플레이어';show('setup')};
+
+async function load(){
+  stopClip();answered=false;hints=0;ytErr=null;
+  const s=songs[order[round]];cur={s,off:0,ready:false};
+  $('#tv').classList.add('hide');$('#tvn').textContent='정답을 맞히면 보여요';
+  $('#rd').textContent=`${round+1} / ${total}`;$('#sc').textContent=score+'점';
+  $('#fb').hidden=true;$('#after').hidden=true;$('#ti').value='';
+  $('#hint').textContent='+1초 힌트 (2)';$('#hint').disabled=false;$('#pass').disabled=false;
+  const text=opt('ans')==='text';$('#tx').hidden=!text;$('#ch').hidden=text;
+  setDisc(false,'…');$('#st').textContent='곡을 준비하는 중';
+  renderChoices();
+  await playerReady;
+  player.mute();player.loadVideoById({videoId:s.id,startSeconds:0});
+  let ok=await waitState(x=>x===1,7000);
+  if(!ok&&ytErr===null){
+    $('#tv').classList.remove('hide');$('#st').textContent='자동 재생이 막혔어요. 아래 영상을 한 번 눌러 주세요.';
+    ok=await waitState(x=>x===1,60000);$('#tv').classList.add('hide');
+  }
+  if(cur.s!==s)return;
+  if(!ok){$('#st').textContent='이 영상은 퍼가기가 막혀 있어요. 다음 문제로 넘어갈게요.';await sleep(1400);return finish(false,true)}
+  player.pauseVideo();
+  const d=player.getDuration()||180,len=+opt('len')+2;
+  if(s.auto&&/^곡 \d+$/.test(s.title)){const t=player.getVideoData().title;if(t){s.title=cleanTitle(t);renderChoices()}}
+  cur.off=opt('mode')==='start'?0:d*0.2+Math.random()*Math.max(0,d*0.55-len);
+  player.seekTo(cur.off,true);await waitState(x=>x===2||x===1,1500);player.pauseVideo();player.unMute();player.setVolume(100);
+  cur.ready=true;setDisc(true,'▶');$('#st').textContent='레코드를 눌러 들어 보세요';
+}
+function setDisc(on,label){$('#disc').disabled=!on;$('#again').disabled=!on;$('#dl').textContent=label}
+function renderChoices(){
+  const ans=cur.s.title,an=norm(ans);
+  let pool=[...new Set(songs.map(s=>s.title))].filter(t=>norm(t)!==an&&!/^곡 \d+$/.test(t));
+  shuffle(pool);pool=pool.slice(0,3);
+  if(pool.length<3){const have=new Set([an,...songs.map(s=>norm(s.title))]);pool.push(...shuffle(PRESET.filter(t=>!have.has(norm(t)))).slice(0,3-pool.length))}
+  $('#ch').innerHTML=shuffle([ans,...pool]).map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join('');
+}
+$('#ch').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;finish(b.dataset.t===cur.s.title,false,b)};
+$('#tx').onsubmit=e=>{e.preventDefault();if(answered)return;const v=$('#ti').value;if(v.trim())finish(match(v,cur.s.title))};
+function match(v,t){
+  const n=norm(v);if(!n)return false;
+  const parts=[t,t.replace(/\(.*?\)/g,''),...(t.match(/\((.*?)\)/g)||[]).map(x=>x.slice(1,-1)),...t.split(/\s*[-–]\s*/)];
+  return parts.some(p=>norm(p)&&norm(p)===n);
+}
+
+function stopClip(){clearInterval(timer);cancelAnimationFrame(raf);busy=false;$('#disc').classList.remove('spin');$('#rp').setAttribute('stroke-dasharray','0 100');try{player&&player.pauseVideo()}catch(e){}}
+async function play(len,from){
+  if(!cur||!cur.ready||busy)return;stopClip();busy=true;
+  const off=from??cur.off;
+  player.seekTo(off,true);player.playVideo();
+  $('#st').textContent='버퍼링…';
+  if(!await waitState(x=>x===1,8000)){busy=false;$('#st').textContent='재생이 안 돼요. 다시 눌러 보세요.';return}
+  if(!answered)$('#st').textContent=hints?`${len}초 · 맞히면 ${3-hints}점`:'';
+  const t0=player.getCurrentTime(),w0=performance.now();
+  $('#disc').classList.add('spin');
+  const tick=()=>{const p=Math.min(1,(performance.now()-w0)/(len*1000));$('#rp').setAttribute('stroke-dasharray',`${p*100} 100`);if(p<1)raf=requestAnimationFrame(tick)};
+  raf=requestAnimationFrame(tick);
+  timer=setInterval(()=>{
+    const el=player.getCurrentTime()-t0;
+    if(el>=len-0.04||performance.now()-w0>len*1000+400){clearInterval(timer);player.pauseVideo();busy=false;$('#disc').classList.remove('spin');$('#rp').setAttribute('stroke-dasharray','100 100')}
+  },20);
+}
+const clipLen=()=>+opt('len')+hints;
+$('#disc').onclick=()=>answered?play(5,Math.max(0,cur.off-0.5)):play(clipLen());
+$('#again').onclick=$('#disc').onclick;
+$('#hint').onclick=()=>{if(hints>=2||answered)return;hints++;$('#hint').textContent=`+1초 힌트 (${2-hints})`;$('#hint').disabled=hints>=2;play(clipLen())};
+$('#pass').onclick=()=>{if(!answered)finish(false)};
+$('#full').onclick=()=>play(5,Math.max(0,cur.off-0.5));
+
+function finish(ok,broken,btn){
+  answered=true;const pts=ok?3-hints:0;score+=pts;
+  log.push({t:cur.s.title,ok,pts,broken});$('#sc').textContent=score+'점';
+  for(const b of $('#ch').querySelectorAll('button')){if(b.dataset.t===cur.s.title)b.classList.add('y');else if(b===btn)b.classList.add('n');b.disabled=true}
+  $('#hint').disabled=true;$('#pass').disabled=true;
+  $('#tv').classList.remove('hide');$('#tvn').textContent=cur.s.raw||cur.s.title;
+  const fb=$('#fb');fb.hidden=false;
+  fb.innerHTML=`<div class="t ${ok?'ok':'no'}">${broken?'건너뜀':ok?`정답! +${pts}점`:'아쉬워요'}</div><div class="a"></div>`;
+  fb.querySelector('.a').textContent=cur.s.title;
+  $('#after').hidden=false;$('#full').disabled=!cur.ready;
+  $('#next').textContent=round+1>=total?'결과 보기':'다음 문제';
+  if(cur.ready)$('#st').textContent='레코드를 누르면 정답 구간을 5초 들려줘요';
+  if(broken)next();
+}
+function next(){round++;if(round>=total)return result();load()}
+$('#next').onclick=next;
+
+function result(){
+  stopClip();show('result');$('#tvn').textContent='유튜브 플레이어';
+  const max=total*3,right=log.filter(l=>l.ok).length,r=score/max;
+  $('#fin').textContent=`${score}점 / ${max}점`;
+  $('#fins').textContent=`${total}문제 중 ${right}곡 정답 · `+(r>=.9?'이 정도면 진짜 카시오페아':r>=.6?'귀가 꽤 좋으시네요':r>=.3?'몇 곡 더 들어 보고 재도전!':'1초는 역시 어렵죠');
+  $('#log').innerHTML=log.map(l=>`<li class="${l.ok?'o':'x'}"><span>${esc(l.t)}</span><b>${l.broken?'재생 불가':l.ok?'+'+l.pts:'오답'}</b></li>`).join('');
+}
+document.addEventListener('keydown',e=>{if($('#game').hidden||e.target.tagName==='INPUT')return;if(e.key===' '){e.preventDefault();$('#disc').click()}else if(e.key==='Enter'&&answered)next()});
+
+/* ---------- 시작 시 링크/저장값 ---------- */
+const qs=new URLSearchParams(location.search);
+if(qs.get('list'))$('#src').value='https://www.youtube.com/playlist?list='+qs.get('list');
+else if(qs.get('v'))$('#src').value=qs.get('v').split(',').map(v=>'https://youtu.be/'+v).join('\n');
+else{try{$('#src').value=localStorage.getItem('tvxq1s-src')||''}catch(e){}}
+if(qs.get('list')||qs.get('v'))loadSongs();
+renderList();
+}
+</script>
+</body>
+</html>
