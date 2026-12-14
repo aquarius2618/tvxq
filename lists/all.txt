@@ -10,21 +10,14 @@
 
 // ── Tri-Angle (정규 1집, 2004) ──
 https://youtu.be/ArtrXPe4kdc  // Hug (포옹) (듀오)
-https://music.apple.com/kr/song/1062519487  // My Little Princess (있잖아요...)
 https://music.apple.com/kr/song/1062519073  // 믿어요
 https://music.apple.com/kr/song/1062519074  // Thanks To
-https://music.apple.com/kr/song/1062519079  // Tri-Angle (feat. BoA & TRAX)
-https://music.apple.com/kr/song/1062519082  // 내 여자친구가 되어줄래?
-https://music.apple.com/kr/song/1062519091  // Million Men
 https://music.apple.com/kr/song/1062519093  // 지금처럼
 https://music.apple.com/kr/song/1062519096  // I Never Let Go
-https://music.apple.com/kr/song/1062519478  // 꼬마야
-https://music.apple.com/kr/song/1062519483  // 넌 언제나
 https://youtu.be/-L6ZRNPSqFQ  // 마법의 성 (듀오)
 
 // ── The Way U Are 싱글 (2004) ──
 https://youtu.be/tJ3UibrK4_s  // The Way U Are (Unplugged Version) - 원곡 대신 20&2 앨범(2023) 언플러그드 버전 (듀오)
-https://music.apple.com/kr/song/1062534712  // Whatever They Say
 
 // ── Hi Ya Ya 여름날 (여름 싱글, 2005) ──
 https://music.apple.com/kr/song/880578953  // Hi Ya Ya 여름날 - Catch Me 라이브(2014) (듀오)
@@ -33,47 +26,25 @@ https://music.apple.com/kr/song/1078513478  // 너희들것이니까
 // ── Rising Sun (정규 2집, 2005) ──
 https://music.apple.com/jp/song/1294972573 = Rising Sun (순수)  // FINE COLLECTION(2017) 재녹음 버전 (듀오)  [Catch Me 라이브: kr/song/880578924]
 https://music.apple.com/kr/song/1062475771  // Tonight
-https://music.apple.com/kr/song/1062475772  // Beautiful Life
 https://music.apple.com/kr/song/880578951  // 바보 (Unforgettable) - Catch Me 라이브(2014) (듀오)
-https://music.apple.com/kr/song/1062475775  // 내가 허락할 테니
-https://music.apple.com/kr/song/1062475776  // LOVE After LOVE
-https://music.apple.com/kr/song/1062475777  // Dangerous Mind
-https://music.apple.com/kr/song/1062475778  // One
-https://music.apple.com/kr/song/1062475779  // LOVE Is...
-https://music.apple.com/kr/song/1062475780  // Free Your Mind
-https://music.apple.com/kr/song/1062476051  // 작은 고백
 https://music.apple.com/kr/song/1062476052  // 약속했던 그때에
 
 // ── Vacation OST (2006) ──
-https://music.apple.com/kr/song/1062519612  // 그리고...
 
 // ── 동방의 투혼 (2006) ──
-https://music.apple.com/kr/song/1062471779  // 동방의 투혼
 
 // ── "O"-正.反.合. (정규 3집, 2006) ──
 https://music.apple.com/kr/song/880578927  // "O"-正.反.合. - Catch Me 라이브(2014) (듀오)
 https://music.apple.com/kr/song/1062499399  // 세상에 단 하나뿐인 마음
-https://music.apple.com/kr/song/1062499400  // Hey! Girl
-https://music.apple.com/kr/song/1062499401  // Get Me Some
 https://music.apple.com/kr/song/880578956  // I'll Be There - Catch Me 라이브(2014) (듀오)
-https://music.apple.com/kr/song/1062499403  // Remember
-https://music.apple.com/kr/song/1062499404  // 이제 막 시작된 이야기
-https://music.apple.com/kr/song/1062499405  // On&On
-https://music.apple.com/kr/song/1062499406  // 환영
-https://music.apple.com/kr/song/1062499407  // You Only Love
 https://music.apple.com/kr/song/1062499408  // 풍선
 
 // ── MIROTIC (정규 4집 스페셜 에디션, 2008) ──
 https://music.apple.com/kr/song/880578952  // 주문 - MIROTIC - Catch Me 라이브(2014) (듀오)
 https://music.apple.com/kr/song/880578937  // Wrong Number - Catch Me 라이브(2014) (듀오)
-https://music.apple.com/kr/song/1062469165  // 악녀
 https://music.apple.com/kr/song/1062469155  // Crazy Love
 https://music.apple.com/kr/song/880578926  // Hey! (Don't Bring Me Down) - Catch Me 라이브(2014) (듀오)
 https://youtu.be/FKVdPsqZXK0  // 넌 나의 노래 (듀오)
-https://music.apple.com/kr/song/1062469161  // 무지개
-https://music.apple.com/kr/song/1062469164  // 낙원
-https://music.apple.com/kr/song/1062469166  // Flower Lady
-https://music.apple.com/kr/song/1062469167  // Don't Say Goodbye
 https://music.apple.com/kr/song/1062469169  // Love In The Ice
 
 # 한국 5집 이후
@@ -90,13 +61,14 @@ https://youtu.be/UrcJylXQe0M  // In A Different Life
 # 일본
 
 // ── TONE 이전 (대표곡만) ──
-https://youtu.be/IddDMuyeIww  // Stay With Me Tonight (2005)
 https://music.apple.com/jp/song/465036495  // Somebody To Love - 원곡 대신 TONE(2011) 2011 Version
+https://youtu.be/VwZeh6WJw8s  // PROUD (듀오)
 https://youtu.be/_CZDRgcKpnM  // Sky (2006)
 https://music.apple.com/jp/song/1294972589  // どうして君を好きになってしまったんだろう? - FINE COLLECTION(2017) 재녹음
 https://music.apple.com/jp/song/1294972602  // Bolero - FINE COLLECTION(2017) 재녹음
-https://youtu.be/LLzujr-rgkI  // Stand by U (2009)
 https://youtu.be/pxtpI73SkQg  // Share The World -RED OCEAN Ver.- (2026 재녹음)
+https://youtu.be/ZFpb29GtHIU // We Are! (듀오)
+https://youtu.be/ACUmfh0t97E // Stand By U (듀오)
 
 // ── TONE (2011) ──
 https://youtu.be/Dqf7AF4m3Ic  // B.U.T (BE-AU-TY)
