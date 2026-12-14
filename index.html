@@ -40,6 +40,8 @@ textarea{width:100%;min-height:92px;font-size:16px;padding:12px;border:1.5px sol
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg label{flex:1 1 auto;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;cursor:pointer;white-space:nowrap}
 .seg input{position:absolute;opacity:0}
+.seg label.cn{display:flex;align-items:center;justify-content:center;gap:6px}
+.seg label.cn input[type=number]{position:static;opacity:1;width:4.2em;font-size:16px;padding:4px 6px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:center}
 .seg label:has(input:checked){background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
 #start{width:100%;margin-top:20px;font-size:18px;min-height:54px}
 .bar{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-weight:700}
@@ -132,7 +134,8 @@ textarea{width:100%;min-height:92px;font-size:16px;padding:12px;border:1.5px sol
       <label><input type="radio" name="count" value="5">5</label>
       <label><input type="radio" name="count" value="10" checked>10</label>
       <label><input type="radio" name="count" value="20">20</label>
-      <label><input type="radio" name="count" value="999">전곡</label></div></div>
+      <label><input type="radio" name="count" value="999">전곡</label>
+      <label class="cn"><input type="radio" name="count" value="custom">직접 <input type="number" id="countN" min="1" max="999" value="15" inputmode="numeric" aria-label="문제 수 직접 입력">문제</label></div></div>
     <button class="pri" id="start" disabled>재생목록을 먼저 불러와 주세요</button>
   </div>
 </section>
@@ -181,6 +184,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const PRESET=["Hug","The Way U Are","믿어요","Tri-Angle","Rising Sun (순수)","Hi Ya Ya 여름날","\"O\"-정.반.합.","풍선","Love in the Ice","주문 - MIROTIC","Wrong Number","왜 (Keep Your Head Down)","이것만은 알고 가 (Before U Go)","Catch Me","Humanoids","Something","Spellbound","운명 (The Chance of Love)","평행선 (Love Line)","Truth","Rebel","오늘밤 (Moonlight Fantasy)","How Are You","Bolero","Purple Line","Begin","Stand by U"];
 const norm=s=>String(s).toLowerCase().replace(/[\s\-_.,!?'"“”‘’()（）\[\]~·:]/g,'');
 const opt=n=>document.querySelector(`input[name=${n}]:checked`).value;
+const qCount=()=>{const v=opt('count');if(v!=='custom')return+v;const n=Math.floor(+document.querySelector('#countN').value);return n>0?Math.min(n,999):1};
 let listFile=null,songs=[],player=null,ytErr=null,order=[],round=0,total=10,score=0,cur=null,hints=0,answered=false,log=[],busy=false,timer=0,raf=0,pvT=0;
 
 /* ---------- 애플 뮤직 미리듣기 ---------- */
@@ -352,7 +356,7 @@ const groupsOf=()=>[...new Set(songs.map(s=>s.g||''))];
 function allocate(n,w,cap){const a=w.map(()=>0);for(let k=0;k<n;k++){let best=-1,bv=-1;w.forEach((x,i)=>{if(x>0&&a[i]<cap[i]){const v=x/(a[i]+1);if(v>bv){bv=v;best=i}}});if(best<0)break;a[best]++}return a}
 function plan(){
   const gs=groupsOf(),w=gs.map(g=>+(mix[g]??5)),cap=gs.map(g=>songs.filter(s=>(s.g||'')===g).length);
-  const n=Math.min(+opt('count'),cap.reduce((s,c,i)=>s+(w[i]>0?c:0),0));
+  const n=Math.min(qCount(),cap.reduce((s,c,i)=>s+(w[i]>0?c:0),0));
   return{gs,w,cap,a:allocate(n,w,cap)};
 }
 function renderMix(){
@@ -369,14 +373,16 @@ function mixNote(){
   const{gs,w,cap,a}=plan(),sw=w.reduce((s,x)=>s+x,0);
   [...$('#mix').querySelectorAll('.mx span')].forEach((e,i)=>e.textContent=sw?Math.round(w[i]/sw*100)+'%':'0%');
   const n=a.reduce((s,x)=>s+x,0);
-  $('#mixNote').textContent=n?`이번 판 ${n}문제: `+gs.map((g,i)=>`${g||'기타'} ${a[i]}곡`).join(' · ')+(a.some((x,i)=>w[i]>0&&x>=cap[i]&&n<+opt('count')*1)?' (곡이 모자란 그룹은 있는 만큼만 나와요)':''):'비중이 모두 0이라 출제할 곡이 없어요.';
+  $('#mixNote').textContent=n?`이번 판 ${n}문제: `+gs.map((g,i)=>`${g||'기타'} ${a[i]}곡`).join(' · ')+(a.some((x,i)=>w[i]>0&&x>=cap[i]&&n<qCount())?' (곡이 모자란 그룹은 있는 만큼만 나와요)':''):'비중이 모두 0이라 출제할 곡이 없어요.';
   $('#start').disabled=songs.length<2||!n;
 }
 document.querySelectorAll('input[name=count]').forEach(r=>r.addEventListener('change',()=>{if(!$('#mixOpt').hidden)mixNote()}));
+$('#countN').addEventListener('input',()=>{document.querySelector('input[name=count][value=custom]').checked=true;if(!$('#mixOpt').hidden)mixNote()});
+$('#countN').addEventListener('focus',()=>{document.querySelector('input[name=count][value=custom]').checked=true;if(!$('#mixOpt').hidden)mixNote()});
 function start(){
   rvTok++;
   if(groupsOf().length>1){const{gs,a}=plan();order=shuffle(gs.flatMap((g,i)=>shuffle(songs.map((s,j)=>(s.g||'')===g?j:-1).filter(j=>j>=0)).slice(0,a[i])))}
-  else order=shuffle(songs.map((_,i)=>i)).slice(0,Math.min(+opt('count'),songs.length));
+  else order=shuffle(songs.map((_,i)=>i)).slice(0,Math.min(qCount(),songs.length));
   total=order.length;if(!total)return;
   round=0;score=0;log=[];show('game');load();
 }
