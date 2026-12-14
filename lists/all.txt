@@ -18,25 +18,12 @@ https://music.apple.com/kr/song/1062519096  // I Never Let Go
 https://music.apple.com/kr/song/1062519478  // 꼬마야
 https://music.apple.com/kr/song/1062519483  // 넌 언제나
 
-// ── Hug 싱글 (2004) ──
-https://music.apple.com/kr/song/1077705901  // Oh Holy Night
-
 // ── The Way U Are 싱글 (2004) ──
 https://youtu.be/tJ3UibrK4_s  // The Way U Are (Unplugged Version) - 원곡 대신 20&2 앨범(2023) 언플러그드 버전
 https://music.apple.com/kr/song/1062534712  // Whatever They Say
-https://music.apple.com/kr/song/1062534721  // 옹달샘
-
-// ── Christmas Gift from TVXQ! (2004) ──
-https://music.apple.com/kr/song/1059312092  // Jesus, Joy Of Man's Desiring (Accapella version)
-https://music.apple.com/kr/song/1059312093  // The First Noel
-https://music.apple.com/kr/song/1059312094  // 마법의 성
-https://music.apple.com/kr/song/1059312096  // 글로리아 높으신 이의 탄생
-https://music.apple.com/kr/song/1059312097  // Santa Claus Is Comin' To Town
-https://music.apple.com/kr/song/1059312098  // 고요한밤 거룩한밤
 
 // ── Hi Ya Ya 여름날 (여름 싱글, 2005) ──
 https://music.apple.com/kr/song/1078513476  // Hi Ya Ya 여름날
-https://music.apple.com/kr/song/1078513477  // 공간
 https://music.apple.com/kr/song/1078513478  // 너희들것이니까
 
 // ── Rising Sun (정규 2집, 2005) ──
@@ -55,7 +42,6 @@ https://music.apple.com/kr/song/1062476052  // 약속했던 그때에
 
 // ── Vacation OST (2006) ──
 https://music.apple.com/kr/song/1062519612  // 그리고...
-https://music.apple.com/kr/song/1062519632  // Beautiful Thing
 
 // ── 동방의 투혼 (2006) ──
 https://music.apple.com/kr/song/1062471779  // 동방의 투혼
@@ -88,7 +74,6 @@ https://music.apple.com/kr/song/1062469162  // 사랑 안녕 사랑
 https://music.apple.com/kr/song/1062469164  // 낙원
 https://music.apple.com/kr/song/1062469166  // Flower Lady
 https://music.apple.com/kr/song/1062469167  // Don't Say Goodbye
-https://music.apple.com/kr/song/1062469168  // 잊혀진 계절
 https://music.apple.com/kr/song/1062469169  // Love In The Ice
 
 # 한국 5집 이후
@@ -258,6 +243,7 @@ https://youtu.be/h6H0x1aMZ5s  // Change The World
 
 // ── NOIR (2021) ──
 https://youtu.be/SQJ2W7WCg_E  // Time Machine
+https://youtu.be/2gvbKJYWaRA  // Eeny Meeny
 https://youtu.be/ylUX9pfdBbs  // Thank U
 https://youtu.be/F_Lxwa4p8cw  // Loco (House Party)
 https://youtu.be/8HGVWIvai3c  // Need You Right Now
