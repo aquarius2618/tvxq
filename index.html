@@ -82,6 +82,11 @@ textarea{width:100%;min-height:92px;font-size:16px;padding:12px;border:1.5px sol
 #log li .nm.q{color:var(--soft)}
 .big{min-width:200px;font-size:18px;min-height:54px}
 #log li.o b{color:var(--ok)}#log li.x b{color:var(--red)}
+#rv{text-align:center;margin-top:22px}
+#rvNo{color:var(--soft);font-weight:700;margin:0}
+#rvName{font:400 clamp(28px,7vw,40px)/1.2 "Black Han Sans",sans-serif;margin:8px 0 4px;word-break:keep-all}
+#rvName.q{color:var(--soft)}
+#rvSt{color:var(--soft);min-height:24px;margin:0}
 @media(max-width:400px){#ch{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -150,6 +155,11 @@ textarea{width:100%;min-height:92px;font-size:16px;padding:12px;border:1.5px sol
 
 <section id="result" hidden>
   <h2 id="fin">0점</h2><p class="sub" id="fins"></p>
+  <div id="rv" hidden>
+    <p id="rvNo"></p><div id="rvName" class="q">???</div><p id="rvSt"></p>
+    <div class="row"><button id="rvQ">문제 다시 듣기</button><button class="pri big" id="rvShow">정답 공개</button></div>
+    <div class="row"><button id="rvPrev">← 이전</button><button id="rvNext">다음 →</button></div>
+  </div>
   <ol id="log"></ol>
   <div class="row"><button id="allBtn" hidden>전체 공개</button><button id="redo" class="pri">한 번 더</button><button id="back">목록·설정 바꾸기</button></div>
 </section>
@@ -330,13 +340,14 @@ function mixNote(){
 }
 document.querySelectorAll('input[name=count]').forEach(r=>r.addEventListener('change',()=>{if(!$('#mixOpt').hidden)mixNote()}));
 function start(){
+  rvTok++;
   if(groupsOf().length>1){const{gs,a}=plan();order=shuffle(gs.flatMap((g,i)=>shuffle(songs.map((s,j)=>(s.g||'')===g?j:-1).filter(j=>j>=0)).slice(0,a[i])))}
   else order=shuffle(songs.map((_,i)=>i)).slice(0,Math.min(+opt('count'),songs.length));
   total=order.length;if(!total)return;
   round=0;score=0;log=[];show('game');load();
 }
 $('#start').onclick=start;$('#redo').onclick=start;
-$('#back').onclick=()=>{stopClip();setTV(null);$('#tv').classList.remove('hide');$('#tvn').textContent='플레이어';show('setup')};
+$('#back').onclick=()=>{stopClip();rvTok++;setTV(null);$('#tv').classList.remove('hide');$('#tvn').textContent='플레이어';show('setup')};
 
 async function load(){
   stopClip();answered=false;hints=0;ytErr=null;
@@ -450,11 +461,11 @@ function next(){round++;if(round>=total)return result();load()}
 $('#next').onclick=next;
 
 function result(){
-  stopClip();show('result');$('#tvn').textContent='플레이어';
+  stopClip();show('result');$('#tvn').textContent='플레이어';$('#rv').hidden=true;
   const party=opt('ans')==='party',end=party&&opt('reveal')==='end';
   $('#allBtn').hidden=!end;
   if(party){
-    if(end){$('#tv').classList.add('hide');$('#tvn').textContent='공개하면 보여요'}
+    if(end){answered=true;$('#fin').textContent='정답 공개!';$('#fins').textContent=`${total}곡 · 한 곡씩 넘기며 공개해요`;$('#log').innerHTML='';$('#allBtn').hidden=true;rvIdx=0;$('#rv').hidden=false;return showRv()}
     $('#fin').textContent=end?'정답 공개!':'끝!';
     $('#fins').textContent=end?`${total}곡 · 하나씩 눌러서 공개해 보세요`:`${total}곡 정답 모음 · 듣기를 누르면 그 구간이 나와요`;
     $('#log').innerHTML=log.map((l,i)=>{const q=end&&!l.broken;return `<li><span>${i+1}. <span class="nm${q?' q':''}">${q?'???':esc(l.t)}</span></span>${l.broken?'<b>재생 불가</b>':`<button data-i="${i}">${q?'공개':'듣기'}</button>`}</li>`}).join('');
@@ -465,7 +476,48 @@ function result(){
   $('#fins').textContent=`${total}문제 중 ${right}곡 정답 · `+(r>=.9?'이 정도면 진짜 카시오페아':r>=.6?'귀가 꽤 좋으시네요':r>=.3?'몇 곡 더 들어 보고 재도전!':'1초는 역시 어렵죠');
   $('#log').innerHTML=log.map(l=>`<li class="${l.ok?'o':'x'}"><span>${esc(l.t)}</span><b>${l.broken?'재생 불가':l.ok?'+'+l.pts:'오답'}</b></li>`).join('');
 }
-/* ---------- 결과 화면: 하나씩 공개 + 정답 구간 듣기 ---------- */
+/* ---------- 결과 화면: 한 곡씩 넘기며 공개 ---------- */
+let rvIdx=0,rvTok=0;
+async function prepItem(l){
+  const s=l.s,tok=++rvTok;cur={s,off:l.off,ready:false};ytErr=null;let ok;
+  if(s.am){
+    audio.src=s.prev;audio.load();
+    ok=await new Promise(r=>{const f=v=>{audio.oncanplay=audio.onerror=null;clearTimeout(t);r(v)};audio.oncanplay=()=>f(true);audio.onerror=()=>f(false);const t=setTimeout(()=>f(audio.readyState>=2),8000)});
+  }else{
+    await playerReady;player.mute();player.loadVideoById({videoId:s.id,startSeconds:l.off});
+    ok=await waitState(x=>x===1,8000);
+    if(ok){player.pauseVideo();player.seekTo(l.off,true);await waitState(x=>x===2||x===1,1500);player.pauseVideo()}
+    player.unMute();player.setVolume(100);
+  }
+  if(tok!==rvTok)return false;
+  cur.ready=!!ok;return cur.ready;
+}
+async function showRv(){
+  stopClip();const n=log.length,l=log[rvIdx];
+  $('#rvNo').textContent=`${rvIdx+1} / ${n}`;
+  $('#rvPrev').disabled=rvIdx===0;$('#rvNext').textContent=rvIdx+1>=n?'전체 목록 보기':'다음 →';
+  const open=!!l.open;$('#rvName').textContent=l.broken?'재생 불가':open?l.t:'???';$('#rvName').classList.toggle('q',!open||l.broken);
+  $('#tv').classList.toggle('hide',!open);setTV(l.s);$('#tvn').textContent=open?(l.raw||l.t):'공개하면 보여요';
+  $('#rvShow').textContent=open?'정답 구간 다시 듣기':'정답 공개';
+  $('#rvQ').disabled=$('#rvShow').disabled=true;
+  if(l.broken){$('#rvSt').textContent='이 곡은 재생할 수 없었어요.';return}
+  $('#rvSt').textContent='곡을 준비하는 중…';
+  const idx=rvIdx,ok=await prepItem(l);if(idx!==rvIdx)return;
+  $('#rvSt').textContent=ok?'':'재생을 준비하지 못했어요. 다음으로 넘어가도 돼요.';
+  $('#rvQ').disabled=$('#rvShow').disabled=!ok;$('#rvQ').disabled=!ok;
+}
+$('#rvQ').onclick=()=>play(+opt('len'));
+$('#rvShow').onclick=()=>{const l=log[rvIdx];
+  if(!l.open){l.open=true;$('#rvName').textContent=l.t;$('#rvName').classList.remove('q');$('#tv').classList.remove('hide');$('#tvn').textContent=l.raw||l.t;$('#rvShow').textContent='정답 구간 다시 듣기'}
+  play(5,fullFrom(cur.s));
+};
+$('#rvPrev').onclick=()=>{if(rvIdx>0){rvIdx--;showRv()}};
+$('#rvNext').onclick=()=>{
+  if(rvIdx+1<log.length){rvIdx++;return showRv()}
+  stopClip();rvTok++;$('#rv').hidden=true;$('#tv').classList.remove('hide');$('#tvn').textContent='플레이어';
+  $('#fins').textContent=`${total}곡 정답 모음 · 듣기를 누르면 그 구간이 나와요`;
+  $('#log').innerHTML=log.map((l,i)=>`<li><span>${i+1}. <span class="nm">${esc(l.t)}</span></span>${l.broken?'<b>재생 불가</b>':`<button data-i="${i}">듣기</button>`}</li>`).join('');
+};
 
 function openItem(b){const l=log[+b.dataset.i],nm=b.parentNode.querySelector('.nm');nm.textContent=l.t;nm.classList.remove('q');b.textContent='듣기';return l}
 async function preview(l){
@@ -481,12 +533,19 @@ async function preview(l){
   player.unMute();player.loadVideoById({videoId:l.id,startSeconds:Math.max(0,l.off-0.5)});
   if(await waitState(x=>x===1,8000))pvT=setTimeout(()=>player.pauseVideo(),5000);
 }
-$('#log').onclick=e=>{const b=e.target.closest('button');if(b)preview(openItem(b))};
+$('#log').onclick=e=>{const b=e.target.closest('button');if(b){rvTok++;preview(openItem(b))}};
 $('#allBtn').onclick=()=>{for(const b of $('#log').querySelectorAll('button'))openItem(b)};
 const syncOpt=()=>{$('#revealOpt').hidden=opt('ans')!=='party'};
 document.querySelectorAll('input[name=ans]').forEach(r=>r.addEventListener('change',syncOpt));syncOpt();
 document.addEventListener('keydown',e=>{
-  if($('#game').hidden||e.target.tagName==='INPUT')return;
+  if(e.target.tagName==='INPUT')return;
+  if(!$('#result').hidden&&!$('#rv').hidden){
+    if(e.key===' '){e.preventDefault();if(!$('#rvShow').disabled)$('#rvShow').click()}
+    else if(e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();$('#rvNext').click()}
+    else if(e.key==='ArrowLeft'){e.preventDefault();$('#rvPrev').click()}
+    return;
+  }
+  if($('#game').hidden)return;
   if(e.key===' '){e.preventDefault();$('#disc').click()}
   else if(e.key==='Enter'){e.preventDefault();if(answered)next();else if(opt('ans')==='party')$('#reveal').click()}
 });
