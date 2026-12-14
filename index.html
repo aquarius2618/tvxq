@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OSTVXQ!</title>
-<meta name="description" content="유튜브 재생목록으로 즐기는 동방신기 1초 노래 맞히기 게임">
+<title>1초 TVXQ!</title>
+<meta name="description" content="유튜브 재생목록으로 즐기는 TVXQ! 1초 노래 맞히기 게임">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf4ef,#14080b);--ink:light-dark(#22090f,#f8ecea);--soft:light-dark(#7a5a60,#c9aeb2);--red:light-dark(#c4122f,#e5334d);--red2:light-dark(#8e0b21,#a8122b);--card:light-dark(#ffffff,#22111a);--line:light-dark(#ecdcd6,#3a2229);--ok:light-dark(#1d7a4a,#4fd08c)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf4ef,#14080b);--ink:light-dark(#22090f,#f8ecea);--soft:light-dark(#7a5a60,#c9aeb2);--red:#e4002b;--red2:#b00022;--card:light-dark(#ffffff,#22111a);--line:light-dark(#ecdcd6,#3a2229);--ok:light-dark(#1d7a4a,#4fd08c)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 button,input,textarea{font:inherit;color:inherit}
@@ -42,7 +42,7 @@ textarea{width:100%;min-height:92px;font-size:16px;padding:12px;border:1.5px sol
 .stage{position:relative;display:grid;place-items:center;margin:22px 0 8px}
 #disc{position:relative;width:min(60vw,220px);aspect-ratio:1;border-radius:50%;border:0;padding:0;
  background:radial-gradient(circle,var(--bg) 0 7%,#fff 7.5% 20%,var(--red) 20.5% 32%,transparent 32.5%),repeating-radial-gradient(circle,#1a0a0e 0 2px,#2b1016 2px 4px);
- box-shadow:0 18px 40px -12px rgba(140,10,30,.55),inset 0 0 0 6px #120609}
+ box-shadow:0 18px 40px -12px rgba(228,0,43,.45),inset 0 0 0 6px #120609}
 #disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(130deg,rgba(255,255,255,.22),transparent 40%)}
 #disc.spin{animation:spin 1.2s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -70,6 +70,10 @@ textarea{width:100%;min-height:92px;font-size:16px;padding:12px;border:1.5px sol
 #log{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:6px}
 #log li{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
 #log li b{white-space:nowrap}
+#log li{align-items:center}
+#log li button{min-height:40px;padding:6px 14px;white-space:nowrap}
+#log li .nm.q{color:var(--soft)}
+.big{min-width:200px;font-size:18px;min-height:54px}
 #log li.o b{color:var(--ok)}#log li.x b{color:var(--red)}
 @media(max-width:400px){#ch{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -97,8 +101,13 @@ textarea{width:100%;min-height:92px;font-size:16px;padding:12px;border:1.5px sol
       <label><input type="radio" name="len" value="1" checked>1초</label>
       <label><input type="radio" name="len" value="2">2초</label></div></div>
     <div class="opt"><h3>답하는 방식</h3><div class="seg">
-      <label><input type="radio" name="ans" value="choice" checked>4지선다</label>
+      <label><input type="radio" name="ans" value="party" checked>모임용 (정답은 나중에)</label>
+      <label><input type="radio" name="ans" value="choice">4지선다</label>
       <label><input type="radio" name="ans" value="text">직접 입력</label></div></div>
+    <div class="opt" id="revealOpt"><h3>정답 공개</h3><div class="seg">
+      <label><input type="radio" name="reveal" value="each" checked>문제마다 공개</label>
+      <label><input type="radio" name="reveal" value="end">마지막에 한꺼번에</label></div>
+      <p class="note">모임용은 화면에 보기가 안 나와요. 다들 종이나 말로 답한 뒤 진행자가 정답을 공개하면 돼요.</p></div>
     <div class="opt"><h3>문제 수</h3><div class="seg">
       <label><input type="radio" name="count" value="5">5</label>
       <label><input type="radio" name="count" value="10" checked>10</label>
@@ -122,6 +131,7 @@ textarea{width:100%;min-height:92px;font-size:16px;padding:12px;border:1.5px sol
   </div>
   <div id="ch"></div>
   <form id="tx" hidden><input id="ti" placeholder="곡 제목" autocomplete="off"><button class="pri">확인</button></form>
+  <div class="row" id="partyRow" hidden><button class="pri big" id="reveal">정답 공개</button></div>
   <div id="fb" hidden></div>
   <div class="row" id="after" hidden>
     <button id="full">정답 구간 5초 듣기</button>
@@ -132,7 +142,7 @@ textarea{width:100%;min-height:92px;font-size:16px;padding:12px;border:1.5px sol
 <section id="result" hidden>
   <h2 id="fin">0점</h2><p class="sub" id="fins"></p>
   <ol id="log"></ol>
-  <div class="row"><button id="redo" class="pri">한 번 더</button><button id="back">목록·설정 바꾸기</button></div>
+  <div class="row"><button id="allBtn" hidden>전체 공개</button><button id="redo" class="pri">한 번 더</button><button id="back">목록·설정 바꾸기</button></div>
 </section>
 
 <div class="tv" id="tv"><div class="scr"><div id="yt"></div></div><small id="tvn">유튜브 플레이어</small></div>
@@ -146,7 +156,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const PRESET=["Hug","The Way U Are","믿어요","Tri-Angle","Rising Sun (순수)","Hi Ya Ya 여름날","\"O\"-정.반.합.","풍선","Love in the Ice","주문 - MIROTIC","Wrong Number","왜 (Keep Your Head Down)","이것만은 알고 가 (Before U Go)","Catch Me","Humanoids","Something","Spellbound","운명 (The Chance of Love)","평행선 (Love Line)","Truth","Rebel","오늘밤 (Moonlight Fantasy)","How Are You","Bolero","Purple Line","Begin","Stand by U"];
 const norm=s=>String(s).toLowerCase().replace(/[\s\-_.,!?'"“”‘’()（）\[\]~·:]/g,'');
 const opt=n=>document.querySelector(`input[name=${n}]:checked`).value;
-let songs=[],player=null,ytErr=null,order=[],round=0,total=10,score=0,cur=null,hints=0,answered=false,log=[],busy=false,timer=0,raf=0;
+let songs=[],player=null,ytErr=null,order=[],round=0,total=10,score=0,cur=null,hints=0,answered=false,log=[],busy=false,timer=0,raf=0,pvT=0;
 
 /* ---------- 유튜브 플레이어 ---------- */
 const apiReady=new Promise(r=>{window.onYouTubeIframeAPIReady=r});
@@ -241,11 +251,14 @@ $('#back').onclick=()=>{stopClip();$('#tv').classList.remove('hide');$('#tvn').t
 async function load(){
   stopClip();answered=false;hints=0;ytErr=null;
   const s=songs[order[round]];cur={s,off:0,ready:false};
-  $('#tv').classList.add('hide');$('#tvn').textContent='정답을 맞히면 보여요';
+  const ans=opt('ans'),party=ans==='party',end=party&&opt('reveal')==='end';
+  $('#tv').classList.add('hide');$('#tvn').textContent=party?(end?'마지막에 공개돼요':'정답 공개 때 보여요'):'정답을 맞히면 보여요';
   $('#rd').textContent=`${round+1} / ${total}`;$('#sc').textContent=score+'점';
   $('#fb').hidden=true;$('#after').hidden=true;$('#ti').value='';
   $('#hint').textContent='+1초 힌트 (2)';$('#hint').disabled=false;$('#pass').disabled=false;
-  const text=opt('ans')==='text';$('#tx').hidden=!text;$('#ch').hidden=text;
+  $('#tx').hidden=ans!=='text';$('#ch').hidden=ans!=='choice';
+  $('#pass').hidden=party;$('#sc').hidden=party;$('#partyRow').hidden=!party;
+  $('#reveal').textContent=end?(round+1>=total?'정답 공개하러 가기':'다음 문제'):'정답 공개';
   setDisc(false,'…');$('#st').textContent='곡을 준비하는 중';
   renderChoices();
   await playerReady;
@@ -280,7 +293,7 @@ function match(v,t){
   return parts.some(p=>norm(p)&&norm(p)===n);
 }
 
-function stopClip(){clearInterval(timer);cancelAnimationFrame(raf);busy=false;$('#disc').classList.remove('spin');$('#rp').setAttribute('stroke-dasharray','0 100');try{player&&player.pauseVideo()}catch(e){}}
+function stopClip(){clearInterval(timer);clearTimeout(pvT);cancelAnimationFrame(raf);busy=false;$('#disc').classList.remove('spin');$('#rp').setAttribute('stroke-dasharray','0 100');try{player&&player.pauseVideo()}catch(e){}}
 async function play(len,from){
   if(!cur||!cur.ready||busy)return;stopClip();busy=true;
   const off=from??cur.off;
@@ -304,31 +317,64 @@ $('#hint').onclick=()=>{if(hints>=2||answered)return;hints++;$('#hint').textCont
 $('#pass').onclick=()=>{if(!answered)finish(false)};
 $('#full').onclick=()=>play(5,Math.max(0,cur.off-0.5));
 
+$('#reveal').onclick=()=>{
+  if(answered)return;
+  if(opt('reveal')==='end'){answered=true;stopClip();log.push({t:cur.s.title,raw:cur.s.raw,id:cur.s.id,off:cur.off});return next()}
+  finish(null);
+};
 function finish(ok,broken,btn){
-  answered=true;const pts=ok?3-hints:0;score+=pts;
-  log.push({t:cur.s.title,ok,pts,broken});$('#sc').textContent=score+'점';
+  answered=true;const party=opt('ans')==='party',pts=ok?3-hints:0;score+=pts;
+  log.push({t:cur.s.title,raw:cur.s.raw,id:cur.s.id,off:cur.off,ok,pts,broken});$('#sc').textContent=score+'점';
+  $('#partyRow').hidden=true;
   for(const b of $('#ch').querySelectorAll('button')){if(b.dataset.t===cur.s.title)b.classList.add('y');else if(b===btn)b.classList.add('n');b.disabled=true}
   $('#hint').disabled=true;$('#pass').disabled=true;
   $('#tv').classList.remove('hide');$('#tvn').textContent=cur.s.raw||cur.s.title;
   const fb=$('#fb');fb.hidden=false;
-  fb.innerHTML=`<div class="t ${ok?'ok':'no'}">${broken?'건너뜀':ok?`정답! +${pts}점`:'아쉬워요'}</div><div class="a"></div>`;
+  fb.innerHTML=`<div class="t ${ok||party?'ok':'no'}">${broken?'건너뜀':party?'정답은':ok?`정답! +${pts}점`:'아쉬워요'}</div><div class="a"></div>`;
   fb.querySelector('.a').textContent=cur.s.title;
   $('#after').hidden=false;$('#full').disabled=!cur.ready;
   $('#next').textContent=round+1>=total?'결과 보기':'다음 문제';
   if(cur.ready)$('#st').textContent='레코드를 누르면 정답 구간을 5초 들려줘요';
-  if(broken)next();
+  if(broken)return next();
+  if(party&&cur.ready){stopClip();play(5,Math.max(0,cur.off-0.5))}
 }
 function next(){round++;if(round>=total)return result();load()}
 $('#next').onclick=next;
 
 function result(){
   stopClip();show('result');$('#tvn').textContent='유튜브 플레이어';
+  const party=opt('ans')==='party',end=party&&opt('reveal')==='end';
+  $('#allBtn').hidden=!end;
+  if(party){
+    if(end){$('#tv').classList.add('hide');$('#tvn').textContent='공개하면 보여요'}
+    $('#fin').textContent=end?'정답 공개!':'끝!';
+    $('#fins').textContent=end?`${total}곡 · 하나씩 눌러서 공개해 보세요`:`${total}곡 정답 모음 · 듣기를 누르면 그 구간이 나와요`;
+    $('#log').innerHTML=log.map((l,i)=>{const q=end&&!l.broken;return `<li><span>${i+1}. <span class="nm${q?' q':''}">${q?'???':esc(l.t)}</span></span>${l.broken?'<b>재생 불가</b>':`<button data-i="${i}">${q?'공개':'듣기'}</button>`}</li>`}).join('');
+    return;
+  }
   const max=total*3,right=log.filter(l=>l.ok).length,r=score/max;
   $('#fin').textContent=`${score}점 / ${max}점`;
   $('#fins').textContent=`${total}문제 중 ${right}곡 정답 · `+(r>=.9?'이 정도면 진짜 카시오페아':r>=.6?'귀가 꽤 좋으시네요':r>=.3?'몇 곡 더 들어 보고 재도전!':'1초는 역시 어렵죠');
   $('#log').innerHTML=log.map(l=>`<li class="${l.ok?'o':'x'}"><span>${esc(l.t)}</span><b>${l.broken?'재생 불가':l.ok?'+'+l.pts:'오답'}</b></li>`).join('');
 }
-document.addEventListener('keydown',e=>{if($('#game').hidden||e.target.tagName==='INPUT')return;if(e.key===' '){e.preventDefault();$('#disc').click()}else if(e.key==='Enter'&&answered)next()});
+/* ---------- 결과 화면: 하나씩 공개 + 정답 구간 듣기 ---------- */
+
+function openItem(b){const l=log[+b.dataset.i],nm=b.parentNode.querySelector('.nm');nm.textContent=l.t;nm.classList.remove('q');b.textContent='듣기';return l}
+async function preview(l){
+  stopClip();clearTimeout(pvT);ytErr=null;
+  $('#tv').classList.remove('hide');$('#tvn').textContent=l.raw||l.t;
+  player.unMute();player.loadVideoById({videoId:l.id,startSeconds:Math.max(0,l.off-0.5)});
+  if(await waitState(x=>x===1,8000))pvT=setTimeout(()=>player.pauseVideo(),5000);
+}
+$('#log').onclick=e=>{const b=e.target.closest('button');if(b)preview(openItem(b))};
+$('#allBtn').onclick=()=>{for(const b of $('#log').querySelectorAll('button'))openItem(b)};
+const syncOpt=()=>{$('#revealOpt').hidden=opt('ans')!=='party'};
+document.querySelectorAll('input[name=ans]').forEach(r=>r.addEventListener('change',syncOpt));syncOpt();
+document.addEventListener('keydown',e=>{
+  if($('#game').hidden||e.target.tagName==='INPUT')return;
+  if(e.key===' '){e.preventDefault();$('#disc').click()}
+  else if(e.key==='Enter'){e.preventDefault();if(answered)next();else if(opt('ans')==='party')$('#reveal').click()}
+});
 
 /* ---------- 시작 시 링크/저장값 ---------- */
 const qs=new URLSearchParams(location.search);
