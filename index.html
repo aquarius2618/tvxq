@@ -281,6 +281,9 @@ async function loadSongs(){
   let done=0;const ytSongs=songs.filter(s=>!s.am);
   const work=async()=>{while(done<ytSongs.length){const s=ytSongs[done++];const t=await fetchTitle(s.id);if(t&&s.auto){s.title=cleanTitle(t);s.raw=t}renderList()}};
   await Promise.all(Array.from({length:6},work));
+  // 다른 그룹에 같은 제목이 있으면(예: 윤호 Fever / 창민 Fever) 그룹 이름을 붙여 구분
+  const byT={};for(const s of songs)(byT[norm(s.title)]??=[]).push(s);
+  for(const arr of Object.values(byT))if(arr.length>1&&new Set(arr.map(s=>s.g||'')).size>1)for(const s of arr)if(s.g&&!s.title.endsWith(`(${s.g})`))s.title+=` (${s.g})`;
   btn.disabled=false;renderList();
   const miss=am.filter(t=>t[0]!=='a'&&!songs.some(s=>s.id==='am'+t)).length;
   if(am.length&&!amCount)$('#cnt').textContent+=' (애플 뮤직 곡은 불러오지 못했어요)';
