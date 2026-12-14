@@ -68,16 +68,16 @@ textarea{width:100%;min-height:92px;font-size:16px;padding:12px;border:1.5px sol
 #fb .t{font:400 26px/1.2 "Black Han Sans",sans-serif}
 #fb .t.ok{color:var(--ok)}#fb .t.no{color:var(--red)}
 #fb .a{font-size:18px;font-weight:700;margin-top:4px}
-.tv{margin:26px auto 0;width:var(--sz,200px);text-align:center}
-.tv .scr{position:relative;width:var(--sz,200px);height:var(--sz,200px);border-radius:14px;overflow:hidden;background:#000}
+.tv{margin:26px auto 0;width:var(--sz,min(100%,320px));text-align:center}
+.tv .scr{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
 .tv .scr iframe{width:100%;height:100%;display:block}
 .tv.over{position:absolute;margin:0;z-index:5}
 .tv.over .scr{border-radius:18px;box-shadow:0 18px 40px -12px rgba(228,0,43,.45)}
 .tv.over small,.tv.away small{display:none}
 .tv.away{position:absolute;left:-10000px;top:0;margin:0}
-.rvs{width:min(60vw,220px);aspect-ratio:1;margin:18px auto 6px;border-radius:18px;display:grid;place-items:center;background:radial-gradient(circle,#2b1016,#120609);color:#fff;font:400 72px "Black Han Sans",sans-serif}
+.rvs{width:min(100%,426px);aspect-ratio:16/9;margin:18px auto 6px;border-radius:18px;display:grid;place-items:center;background:radial-gradient(circle,#2b1016,#120609);color:#fff;font:400 72px "Black Han Sans",sans-serif}
 .tv.hide .scr::after{content:"?";position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:radial-gradient(circle,#2b1016,#120609);color:#fff;font:400 72px "Black Han Sans",sans-serif}
-.tv .scr img{width:100%;height:100%;object-fit:cover;display:block}
+.tv .scr img{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .tv .scr.am #yt{display:none}
 .tv small{display:block;color:var(--soft);font-size:13px;margin-top:6px}
 #result h2{font:400 clamp(34px,8vw,48px)/1.1 "Black Han Sans",sans-serif;text-align:center;margin:28px 0 4px;color:var(--red)}
@@ -221,7 +221,7 @@ const fullFrom=s=>s.am?Math.max(0,Math.min(cur.off-0.5,(audio.duration||30)-5)):
 const apiReady=new Promise(r=>{window.onYouTubeIframeAPIReady=r});
 const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.append(tag);
 const playerReady=apiReady.then(()=>new Promise(r=>{
-  player=new YT.Player('yt',{width:200,height:200,playerVars:{playsinline:1,rel:0,controls:1,disablekb:1},
+  player=new YT.Player('yt',{width:320,height:180,playerVars:{playsinline:1,rel:0,controls:1,disablekb:1},
     events:{onReady:()=>r(),onError:e=>{ytErr=e.data}}});
 }));
 const state=()=>player&&player.getPlayerState?player.getPlayerState():-1;
@@ -345,7 +345,9 @@ function syncTV(){
   const tv=$('#tv'),disc=$('#disc'),ring=$('.ring'),rvs=$('#rvScr');
   const anchor=!$('#game').hidden?disc:(!$('#result').hidden&&!$('#rv').hidden)?rvs:null;
   let key='flow';
-  if(anchor){if(tv.classList.contains('hide'))key='away';else{const r=anchor.getBoundingClientRect();key=`over|${Math.round(r.left+scrollX)}|${Math.round(r.top+scrollY)}|${Math.round(r.width)}|${anchor.id}`}}
+  if(anchor){if(tv.classList.contains('hide'))key='away';else{const r=anchor.getBoundingClientRect(),m=$('main').getBoundingClientRect(),avail=m.width-36;
+    const w=anchor===disc?Math.min(avail,(r.height+20)*16/9):r.width,h=w*9/16;
+    key=`over|${Math.round(r.left+r.width/2-w/2+scrollX)}|${Math.round(r.top+r.height/2-h/2+scrollY)}|${Math.round(w)}|${anchor.id}`}}
   if(tv.dataset.pos===key)return;tv.dataset.pos=key;
   for(const e of[disc,ring,rvs])e.style.visibility='';
   tv.classList.toggle('away',key==='away');tv.classList.toggle('over',key.startsWith('over'));
