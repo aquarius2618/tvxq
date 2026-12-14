@@ -170,7 +170,8 @@ const jsonp=u=>new Promise((res,rej)=>{
   window[cb]=d=>{done();res(d)};s.onerror=()=>{done();rej(new Error('load'))};
   s.src=u+(u.includes('?')?'&':'?')+'callback='+cb;document.head.append(s);
 });
-const amTitle=t=>String(t).replace(/\s*\/?\s*-\s*(Full|Long)\s*Version\s*-?\s*$/i,'').trim()||t;
+const amTitle=t=>String(t).replace(/\s*\/?\s*-\s*(Full|Long)\s*Version\s*-?\s*$/i,'')
+  .replace(/\s*\(Re-?recording version\)\s*$/i,'').replace(/\s*-\s*\d{4}\s*Version\s*-\s*$/i,'').trim()||t;
 async function appleSongs(tokens,cc){
   const albums=tokens.filter(t=>t[0]==='a').map(t=>t.slice(1)),tracks=tokens.filter(t=>t[0]!=='a');
   const found=new Map(),chunk=(a,n)=>Array.from({length:Math.ceil(a.length/n)},(_,i)=>a.slice(i*n,i*n+n));
