@@ -31,7 +31,7 @@ https://music.apple.com/kr/song/880578953  // Hi Ya Ya 여름날 - Catch Me 라�
 https://music.apple.com/kr/song/1078513478  // 너희들것이니까
 
 // ── Rising Sun (정규 2집, 2005) ──
-https://music.apple.com/kr/song/880578924 = Rising Sun (순수)  // Catch Me 라이브(2014) (듀오)  [이전: FINE COLLECTION 재녹음 jp/song/1294972573]
+https://music.apple.com/jp/song/1294972573 = Rising Sun (순수)  // FINE COLLECTION(2017) 재녹음 버전 (듀오)  [Catch Me 라이브: kr/song/880578924]
 https://music.apple.com/kr/song/1062475771  // Tonight
 https://music.apple.com/kr/song/1062475772  // Beautiful Life
 https://music.apple.com/kr/song/880578951  // 바보 (Unforgettable) - Catch Me 라이브(2014) (듀오)
