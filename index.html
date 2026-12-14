@@ -181,7 +181,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const PRESET=["Hug","The Way U Are","믿어요","Tri-Angle","Rising Sun (순수)","Hi Ya Ya 여름날","\"O\"-정.반.합.","풍선","Love in the Ice","주문 - MIROTIC","Wrong Number","왜 (Keep Your Head Down)","이것만은 알고 가 (Before U Go)","Catch Me","Humanoids","Something","Spellbound","운명 (The Chance of Love)","평행선 (Love Line)","Truth","Rebel","오늘밤 (Moonlight Fantasy)","How Are You","Bolero","Purple Line","Begin","Stand by U"];
 const norm=s=>String(s).toLowerCase().replace(/[\s\-_.,!?'"“”‘’()（）\[\]~·:]/g,'');
 const opt=n=>document.querySelector(`input[name=${n}]:checked`).value;
-let songs=[],player=null,ytErr=null,order=[],round=0,total=10,score=0,cur=null,hints=0,answered=false,log=[],busy=false,timer=0,raf=0,pvT=0;
+let listFile=null,songs=[],player=null,ytErr=null,order=[],round=0,total=10,score=0,cur=null,hints=0,answered=false,log=[],busy=false,timer=0,raf=0,pvT=0;
 
 /* ---------- 애플 뮤직 미리듣기 ---------- */
 const audio=new Audio();audio.preload='auto';
@@ -322,7 +322,7 @@ $('#share').onclick=async()=>{
   const q=groups.some(Boolean)
     ?'s='+groups.map(g=>encodeURIComponent(g)+':'+items.filter(i=>i.g===g).map(tok).join(',')).join('~')
     :[lists.length&&'list='+lists.join(','),vids.length&&'v='+vids.join(','),am.length&&'am='+bare.join(','),am.length&&cc!=='jp'&&'amc='+cc].filter(Boolean).join('&');
-  const url=location.origin+location.pathname+'?'+q;
+  const url=location.origin+location.pathname+'?'+(listFile&&$('#src').value.trim()===listFile.text?'l='+listFile.name:q);
   try{await navigator.clipboard.writeText(url);$('#share').textContent='복사했어요!'}catch(e){$('#cnt').textContent=url}
   setTimeout(()=>$('#share').textContent='이 목록으로 링크 복사',1800);
 };
@@ -594,7 +594,13 @@ for(const part of (qs.get('s')||'').split('~').filter(Boolean)){
   if(g)fromQs.push('# '+g);
   for(const t of toks){const k=t[0],v=t.slice(1);fromQs.push(k==='L'?'https://www.youtube.com/playlist?list='+v:k==='V'?'https://youtu.be/'+v:(k==='A'||k==='B')?((m=>m?amUrl((k==='B'?'a':'')+m[2],m[1]||amc):'')(v.match(/^([a-z]{2})?(\d+)$/))):'')}
 }
-if(fromQs.length){$('#src').value=fromQs.join('\n');loadSongs()}
+const lname=qs.get('l');
+if(lname&&/^[\w-]+$/.test(lname)){
+  $('#cnt').textContent='목록을 불러오는 중…';
+  fetch(`lists/${lname}.txt`,{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{t=t.trim();$('#src').value=t;listFile={name:lname,text:t};loadSongs()})
+    .catch(()=>{$('#cnt').textContent=`"${lname}" 목록 파일을 찾지 못했어요.`});
+}
+else if(fromQs.length){$('#src').value=fromQs.join('\n');loadSongs()}
 else{try{$('#src').value=localStorage.getItem('tvxq1s-src')||''}catch(e){}}
 renderList();
 }
