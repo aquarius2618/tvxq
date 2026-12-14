@@ -346,7 +346,7 @@ function syncTV(){
   const anchor=!$('#game').hidden?disc:(!$('#result').hidden&&!$('#rv').hidden)?rvs:null;
   let key='flow';
   if(anchor){if(tv.classList.contains('hide'))key='away';else{const r=anchor.getBoundingClientRect(),m=$('main').getBoundingClientRect(),avail=m.width-36;
-    const w=anchor===disc?Math.min(avail,(r.height+20)*16/9):r.width,h=w*9/16;
+    const w=anchor===disc?Math.min(avail,r.height*16/9):r.width,h=w*9/16;
     key=`over|${Math.round(r.left+r.width/2-w/2+scrollX)}|${Math.round(r.top+r.height/2-h/2+scrollY)}|${Math.round(w)}|${anchor.id}`}}
   if(tv.dataset.pos===key)return;tv.dataset.pos=key;
   for(const e of[disc,ring,rvs])e.style.visibility='';
