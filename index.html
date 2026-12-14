@@ -248,8 +248,9 @@ async function playlistIds(id){
   return[];
 }
 function cleanTitle(t){
-  const q=t.match(/['‘’"“”「」『』]([^'‘’"“”「」『』]{1,60})['‘’"“”「」『』]/);
-  if(q)return q[1].trim();
+  for(const r of[/「([^」]{1,60})」/,/『([^』]{1,60})』/,/‘((?:[^‘’]|’(?=[A-Za-z]))+?)’(?![A-Za-z])/,/“([^”]{1,60})”/,/"([^"]{1,60})"/,/'((?:[^']|'(?=[A-Za-z']))+?)'(?=\s|$)/]){
+    const q=t.match(r);if(q&&q[1].trim())return q[1].trim();
+  }
   return t.replace(/\b(TVXQ!?|Tohoshinki)\b|동방신기|東方神起/gi,'')
     .replace(/\[[^\]]*\]|\((?:[^)]*(?:MV|M\/V|Audio|Official|Lyric|가사|Live|short\s*ver)[^)]*)\)/gi,'')
     .replace(/\b(Official\s*)?(Music\s*Video|MV|M\/V|Audio|Lyrics?|Visualizer)\b/gi,'')
