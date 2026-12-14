@@ -193,15 +193,21 @@ const jsonp=u=>new Promise((res,rej)=>{
   s.src=u+(u.includes('?')?'&':'?')+'callback='+cb;document.head.append(s);
 });
 const amTitle=t=>String(t).replace(/\s*\/?\s*-\s*(Full|Long)\s*Version\s*-?\s*$/i,'')
-  .replace(/\s*\(Re-?recording version\)\s*$/i,'').replace(/\s*-\s*\d{4}\s*Version\s*-\s*$/i,'').trim()||t;
-async function appleSongs(tokens,cc){
+  .replace(/\s*\(Re-?recording version\)\s*$/i,'').replace(/\s*\[[^\]]*Version\]\s*$/i,'').replace(/\s*-\s*\d{4}\s*Version\s*-\s*$/i,'').trim()||t;
+async function appleSongs(keys){
+  // keys: '국가:토큰' (국가가 비면 jp). 국가별로 따로 조회해야 그 나라 제목(예: 한국 스토어 → 풍선)으로 받아요
+  const by={};for(const k of keys){const i=k.indexOf(':');(by[k.slice(0,i)]??=[]).push(k.slice(i+1))}
+  const out=[];for(const[c,toks]of Object.entries(by))out.push(...await appleSongsCc(toks,c||'jp',c));
+  return out;
+}
+async function appleSongsCc(tokens,cc,key){
   const albums=tokens.filter(t=>t[0]==='a').map(t=>t.slice(1)),tracks=tokens.filter(t=>t[0]!=='a');
   const found=new Map(),chunk=(a,n)=>Array.from({length:Math.ceil(a.length/n)},(_,i)=>a.slice(i*n,i*n+n));
   const add=r=>{for(const x of r.results||[])if(x.wrapperType==='track'&&x.previewUrl)found.set(String(x.trackId),x)};
   for(const c of chunk(albums,20))try{add(await jsonp(`https://itunes.apple.com/lookup?id=${c.join(',')}&entity=song&limit=200&country=${cc}`))}catch(e){}
   for(const c of chunk(tracks,100))try{add(await jsonp(`https://itunes.apple.com/lookup?id=${c.join(',')}&country=${cc}`))}catch(e){}
   const ids=[...tracks];for(const x of found.values())if(!ids.includes(String(x.trackId)))ids.push(String(x.trackId));
-  return ids.filter(i=>found.has(i)).map(i=>{const x=found.get(i);return{id:'am'+i,am:true,tok:tracks.includes(i)?i:'a'+x.collectionId,title:amTitle(x.trackName),raw:`${x.trackName} · ${x.collectionName}`,
+  return ids.filter(i=>found.has(i)).map(i=>{const x=found.get(i);return{id:'am'+i,am:true,tok:key+':'+(tracks.includes(i)?i:'a'+x.collectionId),title:amTitle(x.trackName),raw:`${x.trackName} · ${x.collectionName}`,
     prev:x.previewUrl,art:(x.artworkUrl100||'').replace(/\/\d+x\d+bb\./,'/600x600bb.'),auto:false}});
 }
 function setTV(s){const am=!!(s&&s.am);$('#scr').classList.toggle('am',am);$('#art').hidden=!am;if(am&&s.art)$('#art').src=s.art}
@@ -228,9 +234,9 @@ function parseInput(text){
       if(!raw)continue;
       let u;try{u=new URL(raw.startsWith('http')?raw:'https://'+raw)}catch(e){if(/^[\w-]{11}$/.test(raw))push('vid',raw);continue}
       if(/(^|\.)(music|itunes)\.apple\.com$/.test(u.hostname)){
-        const p=u.pathname.match(/^\/([a-z]{2})\//);if(p&&!cc)cc=p[1];
+        const p=u.pathname.match(/^\/([a-z]{2})\//),c=p?p[1]:'';if(c&&!cc)cc=c;
         const i=u.searchParams.get('i'),m=u.pathname.match(/\/(album|song)\/(?:[^/]+\/)?(\d+)\/?$/);
-        if(i)push('am',i);else if(m)push('am',m[1]==='album'?'a'+m[2]:m[2]);
+        if(i)push('am',c+':'+i);else if(m)push('am',c+':'+(m[1]==='album'?'a'+m[2]:m[2]));
         continue;
       }
       const l=u.searchParams.get('list'),v=u.searchParams.get('v');
@@ -267,12 +273,12 @@ async function loadSongs(){
   const text=$('#src').value.trim();if(!text)return;
   try{localStorage.setItem('tvxq1s-src',text)}catch(e){}
   const btn=$('#loadBtn');btn.disabled=true;$('#cnt').textContent='불러오는 중…';
-  const{items,am,cc,groups}=parseInput(text);
+  const{items,am,groups}=parseInput(text);
   const out=[],seen=new Set(),add=(s,g)=>{if(seen.has(s.id))return;seen.add(s.id);s.g=g;out.push(s)};
   const yt=id=>({id,title:'',auto:true});
   for(const it of items)if(it.k==='vid')add(yt(it.v),it.g);
   if(am.length){$('#cnt').textContent='애플 뮤직 곡을 읽는 중…';
-    for(const s of await appleSongs([...new Set(am)],cc)){const it=items.find(i=>i.k==='am'&&i.v===s.tok);add(s,it?it.g:'')}}
+    for(const s of await appleSongs([...new Set(am)])){const it=items.find(i=>i.k==='am'&&i.v===s.tok);add(s,it?it.g:'')}}
   for(const it of items)if(it.k==='list'){$('#cnt').textContent='재생목록을 읽는 중…';for(const id of await playlistIds(it.v))add(yt(id),it.g)}
   const amCount=out.filter(s=>s.am).length;
   if(!out.length){$('#cnt').textContent='곡을 찾지 못했어요. 공개(또는 일부 공개) 재생목록이나 애플 뮤직 링크인지 확인해 주세요.';btn.disabled=false;return}
@@ -286,7 +292,7 @@ async function loadSongs(){
   const byT={};for(const s of songs)(byT[norm(s.title)]??=[]).push(s);
   for(const arr of Object.values(byT))if(arr.length>1&&new Set(arr.map(s=>s.g||'')).size>1)for(const s of arr)if(s.g&&!s.title.endsWith(`(${s.g})`))s.title+=` (${s.g})`;
   btn.disabled=false;renderList();
-  const miss=am.filter(t=>t[0]!=='a'&&!songs.some(s=>s.id==='am'+t)).length;
+  const miss=am.map(k=>k.slice(k.indexOf(':')+1)).filter(t=>t[0]!=='a'&&!songs.some(s=>s.id==='am'+t)).length;
   if(am.length&&!amCount)$('#cnt').textContent+=' (애플 뮤직 곡은 불러오지 못했어요)';
   else if(miss)$('#cnt').textContent+=` (애플 뮤직 곡 ${miss}개는 미리듣기가 없어 뺐어요)`;
 }
@@ -310,10 +316,12 @@ function renderList(){
 $('#loadBtn').onclick=loadSongs;
 $('#share').onclick=async()=>{
   const{items,lists,vids,am,cc,groups}=parseInput($('#src').value);
-  const tok=i=>i.k==='list'?'L'+i.v:i.k==='vid'?'V'+i.v:i.v[0]==='a'?'B'+i.v.slice(1):'A'+i.v;
+  const amTok=v=>{const j=v.indexOf(':'),c=v.slice(0,j),t=v.slice(j+1),cp=c&&c!=='jp'?c:'';return t[0]==='a'?'B'+cp+t.slice(1):'A'+cp+t};
+  const tok=i=>i.k==='list'?'L'+i.v:i.k==='vid'?'V'+i.v:amTok(i.v);
+  const bare=am.map(k=>k.slice(k.indexOf(':')+1));
   const q=groups.some(Boolean)
-    ?'s='+groups.map(g=>encodeURIComponent(g)+':'+items.filter(i=>i.g===g).map(tok).join(',')).join('~')+(am.length&&cc!=='jp'?'&amc='+cc:'')
-    :[lists.length&&'list='+lists.join(','),vids.length&&'v='+vids.join(','),am.length&&'am='+am.join(','),am.length&&cc!=='jp'&&'amc='+cc].filter(Boolean).join('&');
+    ?'s='+groups.map(g=>encodeURIComponent(g)+':'+items.filter(i=>i.g===g).map(tok).join(',')).join('~')
+    :[lists.length&&'list='+lists.join(','),vids.length&&'v='+vids.join(','),am.length&&'am='+bare.join(','),am.length&&cc!=='jp'&&'amc='+cc].filter(Boolean).join('&');
   const url=location.origin+location.pathname+'?'+q;
   try{await navigator.clipboard.writeText(url);$('#share').textContent='복사했어요!'}catch(e){$('#cnt').textContent=url}
   setTimeout(()=>$('#share').textContent='이 목록으로 링크 복사',1800);
@@ -579,12 +587,12 @@ document.addEventListener('keydown',e=>{
 /* ---------- 시작 시 링크/저장값 ---------- */
 const qs=new URLSearchParams(location.search);
 const qsList=k=>(qs.get(k)||'').split(',').filter(Boolean),amc=/^[a-z]{2}$/.test(qs.get('amc')||'')?qs.get('amc'):'jp';
-const amUrl=t=>/^a\d+$/.test(t)?`https://music.apple.com/${amc}/album/${t.slice(1)}`:/^\d+$/.test(t)?`https://music.apple.com/${amc}/song/${t}`:'';
-const fromQs=[...qsList('list').map(l=>'https://www.youtube.com/playlist?list='+l),...qsList('v').map(v=>'https://youtu.be/'+v),...qsList('am').map(amUrl).filter(Boolean)];
+const amUrl=(t,c=amc)=>/^a\d+$/.test(t)?`https://music.apple.com/${c}/album/${t.slice(1)}`:/^\d+$/.test(t)?`https://music.apple.com/${c}/song/${t}`:'';
+const fromQs=[...qsList('list').map(l=>'https://www.youtube.com/playlist?list='+l),...qsList('v').map(v=>'https://youtu.be/'+v),...qsList('am').map(t=>amUrl(t)).filter(Boolean)];
 for(const part of (qs.get('s')||'').split('~').filter(Boolean)){
   const c=part.indexOf(':'),g=gName(c<0?'':part.slice(0,c)),toks=(c<0?part:part.slice(c+1)).split(',').filter(Boolean);
   if(g)fromQs.push('# '+g);
-  for(const t of toks){const k=t[0],v=t.slice(1);fromQs.push(k==='L'?'https://www.youtube.com/playlist?list='+v:k==='V'?'https://youtu.be/'+v:k==='A'?amUrl(v):k==='B'?amUrl('a'+v):'')}
+  for(const t of toks){const k=t[0],v=t.slice(1);fromQs.push(k==='L'?'https://www.youtube.com/playlist?list='+v:k==='V'?'https://youtu.be/'+v:(k==='A'||k==='B')?((m=>m?amUrl((k==='B'?'a':'')+m[2],m[1]||amc):'')(v.match(/^([a-z]{2})?(\d+)$/))):'')}
 }
 if(fromQs.length){$('#src').value=fromQs.join('\n');loadSongs()}
 else{try{$('#src').value=localStorage.getItem('tvxq1s-src')||''}catch(e){}}
