@@ -69,7 +69,6 @@ https://music.apple.com/kr/song/880578937  // Wrong Number - Catch Me 라이브(
 https://music.apple.com/kr/song/1062469165  // 악녀
 https://music.apple.com/kr/song/1062469155  // Crazy Love
 https://music.apple.com/kr/song/880578926  // Hey! (Don't Bring Me Down) - Catch Me 라이브(2014) (듀오)
-https://music.apple.com/kr/song/1062469158  // 소원
 https://youtu.be/FKVdPsqZXK0  // 넌 나의 노래 (듀오)
 https://music.apple.com/kr/song/1062469161  // 무지개
 https://music.apple.com/kr/song/1062469164  // 낙원
@@ -84,6 +83,9 @@ https://music.apple.com/kr/song/1062469169  // Love In The Ice
 // New Chapter #1 · #2 / 20&2 수록곡 + 멤버 솔로곡(Apology, Komplikated 등)
 // ※ 이 재생목록에 일본곡 MV도 들어 있지만, 아래 "일본" 그룹에 따로 적은 곡은 일본으로 분류돼요.
 https://www.youtube.com/playlist?list=PLUlYkmEBnJGU
+
+https://youtu.be/eol-un2oKSk  // Drop
+https://youtu.be/UrcJylXQe0M  // In A Different Life
 
 # 일본
 
@@ -172,10 +174,9 @@ https://music.apple.com/jp/song/1435143464  // Jungle
 https://music.apple.com/jp/song/1435143466  // Trigger
 https://music.apple.com/jp/song/1435143467  // Electric Love
 https://music.apple.com/jp/song/1435143468  // This is my love
+https://youtu.be/nZL8Urgxz0g  // 明日は来るから
 
 // ── 2018 싱글 ──
-https://music.apple.com/jp/song/1411269275  // Drop (Road 싱글)
-https://music.apple.com/jp/song/1411269276  // In A Different Life (Road 싱글)
 https://youtu.be/_PAVe-CbzYU  // DAISUKIDATTA (Jealous 싱글)
 
 // ── XV (2019) ──
