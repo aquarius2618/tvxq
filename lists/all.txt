@@ -1,6 +1,7 @@
 // 1초 TVXQ! 전체 곡 목록  (게임 링크: https://aquarius2618.github.io/tvxq/?l=all)
 // "#"으로 시작하는 줄 = 그룹 이름(비중 막대가 그룹마다 생겨요). 그 아래 링크들이 그 그룹 곡이에요.
 // "//" 뒤는 메모라서 게임이 무시해요. 링크는 한 줄에 하나씩.
+// 정답 제목을 직접 정하려면 "링크 = 제목" 처럼 써요. (예: Rising Sun 줄)
 // 유튜브: youtu.be/영상ID 또는 재생목록 링크 / 애플 뮤직: music.apple.com/나라/song/곡ID (30초 미리듣기)
 
 # 한국 5집 이전
@@ -30,7 +31,7 @@ https://music.apple.com/kr/song/880578953  // Hi Ya Ya 여름날 - Catch Me 라�
 https://music.apple.com/kr/song/1078513478  // 너희들것이니까
 
 // ── Rising Sun (정규 2집, 2005) ──
-https://music.apple.com/kr/song/880578924  // Rising Sun (순수) - Catch Me 라이브(2014) (듀오)  [이전: FINE COLLECTION 재녹음 jp/song/1294972573]
+https://music.apple.com/kr/song/880578924 = Rising Sun (순수)  // Catch Me 라이브(2014) (듀오)  [이전: FINE COLLECTION 재녹음 jp/song/1294972573]
 https://music.apple.com/kr/song/1062475771  // Tonight
 https://music.apple.com/kr/song/1062475772  // Beautiful Life
 https://music.apple.com/kr/song/880578951  // 바보 (Unforgettable) - Catch Me 라이브(2014) (듀오)
