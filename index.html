@@ -232,7 +232,8 @@ const gName=t=>String(t).replace(/[:~,]/g,' ').replace(/\s+/g,' ').trim();
 function parseInput(text){
   const items=[];let cc='',g='';
   const push=(k,v)=>items.push({k,v,g});
-  for(const line of String(text).split(/\r?\n/)){
+  for(const raw0 of String(text).split(/\r?\n/)){
+    const line=raw0.replace(/(^|\s)\/\/.*$/,'');  // "//" 뒤는 메모
     const h=line.match(/^\s*#\s*(.*)$/);if(h){g=gName(h[1]);continue}
     for(const raw of line.split(/[\s,]+/)){
       if(!raw)continue;

@@ -1,273 +1,359 @@
+// 1초 TVXQ! 전체 곡 목록  (게임 링크: https://aquarius2618.github.io/tvxq/?l=all)
+// "#"으로 시작하는 줄 = 그룹 이름(비중 막대가 그룹마다 생겨요). 그 아래 링크들이 그 그룹 곡이에요.
+// "//" 뒤는 메모라서 게임이 무시해요. 링크는 한 줄에 하나씩.
+// 유튜브: youtu.be/영상ID 또는 재생목록 링크 / 애플 뮤직: music.apple.com/나라/song/곡ID (30초 미리듣기)
+
 # 한국 5집 이전
-https://youtu.be/tJ3UibrK4_s
-https://music.apple.com/jp/song/1294972573
-https://music.apple.com/kr/song/1062519073
-https://music.apple.com/kr/song/1062519074
-https://music.apple.com/kr/song/1062519079
-https://music.apple.com/kr/song/1062519082
-https://music.apple.com/kr/song/1062534712
-https://music.apple.com/kr/song/1062519091
-https://music.apple.com/kr/song/1062519093
-https://music.apple.com/kr/song/1062519096
-https://music.apple.com/kr/song/1062519478
-https://music.apple.com/kr/song/1062519483
-https://music.apple.com/kr/song/1062519485
-https://music.apple.com/kr/song/1062519487
-https://music.apple.com/kr/song/1062534721
-https://music.apple.com/kr/song/1077705901
-https://music.apple.com/kr/song/1062475771
-https://music.apple.com/kr/song/1062475772
-https://music.apple.com/kr/song/1062475774
-https://music.apple.com/kr/song/1062475775
-https://music.apple.com/kr/song/1062475776
-https://music.apple.com/kr/song/1062475777
-https://music.apple.com/kr/song/1062475778
-https://music.apple.com/kr/song/1062475779
-https://music.apple.com/kr/song/1062475780
-https://music.apple.com/kr/song/1062476051
-https://music.apple.com/kr/song/1062476052
-https://music.apple.com/kr/song/1078513476
-https://music.apple.com/kr/song/1078513477
-https://music.apple.com/kr/song/1078513478
-https://music.apple.com/kr/song/1062519612
-https://music.apple.com/kr/song/1062519632
-https://music.apple.com/kr/song/1062471779
-https://music.apple.com/kr/song/1062499398
-https://music.apple.com/kr/song/1062499399
-https://music.apple.com/kr/song/1062499400
-https://music.apple.com/kr/song/1062499401
-https://music.apple.com/kr/song/1062499402
-https://music.apple.com/kr/song/1062499403
-https://music.apple.com/kr/song/1062499404
-https://music.apple.com/kr/song/1062499405
-https://music.apple.com/kr/song/1062499406
-https://music.apple.com/kr/song/1062499407
-https://music.apple.com/kr/song/1062499408
-https://music.apple.com/kr/song/1062469152
-https://music.apple.com/kr/song/1062469153
-https://music.apple.com/kr/song/1062469154
-https://music.apple.com/kr/song/1062469155
-https://music.apple.com/kr/song/1062469156
-https://music.apple.com/kr/song/1062469158
-https://music.apple.com/kr/song/1062469159
-https://music.apple.com/kr/song/1062469160
-https://music.apple.com/kr/song/1062469161
-https://music.apple.com/kr/song/1062469162
-https://music.apple.com/kr/song/1062469164
-https://music.apple.com/kr/song/1062469165
-https://music.apple.com/kr/song/1062469166
-https://music.apple.com/kr/song/1062469167
-https://music.apple.com/kr/song/1062469168
-https://music.apple.com/kr/song/1062469169
-https://music.apple.com/kr/song/1059312092
-https://music.apple.com/kr/song/1059312093
-https://music.apple.com/kr/song/1059312094
-https://music.apple.com/kr/song/1059312096
-https://music.apple.com/kr/song/1059312097
-https://music.apple.com/kr/song/1059312098
+
+// ── Tri-Angle (정규 1집, 2004) ──
+https://music.apple.com/kr/song/1062519485  // Hug (포옹)
+https://music.apple.com/kr/song/1062519487  // My Little Princess (있잖아요...)
+https://music.apple.com/kr/song/1062519073  // 믿어요
+https://music.apple.com/kr/song/1062519074  // Thanks To
+https://music.apple.com/kr/song/1062519079  // Tri-Angle (feat. BoA & TRAX)
+https://music.apple.com/kr/song/1062519082  // 내 여자친구가 되어줄래?
+https://music.apple.com/kr/song/1062519091  // Million Men
+https://music.apple.com/kr/song/1062519093  // 지금처럼
+https://music.apple.com/kr/song/1062519096  // I Never Let Go
+https://music.apple.com/kr/song/1062519478  // 꼬마야
+https://music.apple.com/kr/song/1062519483  // 넌 언제나
+
+// ── Hug 싱글 (2004) ──
+https://music.apple.com/kr/song/1077705901  // Oh Holy Night
+
+// ── The Way U Are 싱글 (2004) ──
+https://youtu.be/tJ3UibrK4_s  // The Way U Are (Unplugged Version) - 원곡 대신 20&2 앨범(2023) 언플러그드 버전
+https://music.apple.com/kr/song/1062534712  // Whatever They Say
+https://music.apple.com/kr/song/1062534721  // 옹달샘
+
+// ── Christmas Gift from TVXQ! (2004) ──
+https://music.apple.com/kr/song/1059312092  // Jesus, Joy Of Man's Desiring (Accapella version)
+https://music.apple.com/kr/song/1059312093  // The First Noel
+https://music.apple.com/kr/song/1059312094  // 마법의 성
+https://music.apple.com/kr/song/1059312096  // 글로리아 높으신 이의 탄생
+https://music.apple.com/kr/song/1059312097  // Santa Claus Is Comin' To Town
+https://music.apple.com/kr/song/1059312098  // 고요한밤 거룩한밤
+
+// ── Hi Ya Ya 여름날 (여름 싱글, 2005) ──
+https://music.apple.com/kr/song/1078513476  // Hi Ya Ya 여름날
+https://music.apple.com/kr/song/1078513477  // 공간
+https://music.apple.com/kr/song/1078513478  // 너희들것이니까
+
+// ── Rising Sun (정규 2집, 2005) ──
+https://music.apple.com/jp/song/1294972573  // Rising Sun - 원곡 대신 FINE COLLECTION(2017) 재녹음 버전
+https://music.apple.com/kr/song/1062475771  // Tonight
+https://music.apple.com/kr/song/1062475772  // Beautiful Life
+https://music.apple.com/kr/song/1062475774  // 바보
+https://music.apple.com/kr/song/1062475775  // 내가 허락할 테니
+https://music.apple.com/kr/song/1062475776  // LOVE After LOVE
+https://music.apple.com/kr/song/1062475777  // Dangerous Mind
+https://music.apple.com/kr/song/1062475778  // One
+https://music.apple.com/kr/song/1062475779  // LOVE Is...
+https://music.apple.com/kr/song/1062475780  // Free Your Mind
+https://music.apple.com/kr/song/1062476051  // 작은 고백
+https://music.apple.com/kr/song/1062476052  // 약속했던 그때에
+
+// ── Vacation OST (2006) ──
+https://music.apple.com/kr/song/1062519612  // 그리고...
+https://music.apple.com/kr/song/1062519632  // Beautiful Thing
+
+// ── 동방의 투혼 (2006) ──
+https://music.apple.com/kr/song/1062471779  // 동방의 투혼
+
+// ── "O"-正.反.合. (정규 3집, 2006) ──
+https://music.apple.com/kr/song/1062499398  // "O"-正.反.合.
+https://music.apple.com/kr/song/1062499399  // 세상에 단 하나뿐인 마음
+https://music.apple.com/kr/song/1062499400  // Hey! Girl
+https://music.apple.com/kr/song/1062499401  // Get Me Some
+https://music.apple.com/kr/song/1062499402  // I'll Be There
+https://music.apple.com/kr/song/1062499403  // Remember
+https://music.apple.com/kr/song/1062499404  // 이제 막 시작된 이야기
+https://music.apple.com/kr/song/1062499405  // On&On
+https://music.apple.com/kr/song/1062499406  // 환영
+https://music.apple.com/kr/song/1062499407  // You Only Love
+https://music.apple.com/kr/song/1062499408  // 풍선
+
+// ── MIROTIC (정규 4집 스페셜 에디션, 2008) ──
+https://music.apple.com/kr/song/1062469154  // 주문 - MIROTIC
+https://music.apple.com/kr/song/1062469152  // Wrong Number
+https://music.apple.com/kr/song/1062469165  // 악녀
+https://music.apple.com/kr/song/1062469153  // 사랑아 울지마
+https://music.apple.com/kr/song/1062469155  // Crazy Love
+https://music.apple.com/kr/song/1062469156  // Hey! (Don't Bring Me Down)
+https://music.apple.com/kr/song/1062469158  // 소원
+https://music.apple.com/kr/song/1062469159  // 넌 나의 노래
+https://music.apple.com/kr/song/1062469160  // 노을..바라보다
+https://music.apple.com/kr/song/1062469161  // 무지개
+https://music.apple.com/kr/song/1062469162  // 사랑 안녕 사랑
+https://music.apple.com/kr/song/1062469164  // 낙원
+https://music.apple.com/kr/song/1062469166  // Flower Lady
+https://music.apple.com/kr/song/1062469167  // Don't Say Goodbye
+https://music.apple.com/kr/song/1062469168  // 잊혀진 계절
+https://music.apple.com/kr/song/1062469169  // Love In The Ice
 
 # 한국 5집 이후
+
+// 유튜브 재생목록 "1초 TVXQ!" (일부 공개)
+// 왜 · 이것만은 알고 가 / Catch Me · Humanoids / TENSE · Spellbound / Rise As God /
+// New Chapter #1 · #2 / 20&2 수록곡 + 멤버 솔로곡(Apology, Komplikated 등)
+// ※ 이 재생목록에 일본곡 MV도 들어 있지만, 아래 "일본" 그룹에 따로 적은 곡은 일본으로 분류돼요.
 https://www.youtube.com/playlist?list=PLUlYkmEBnJGU
 
 # 일본
-https://youtu.be/IddDMuyeIww
-https://youtu.be/_CZDRgcKpnM
-https://youtu.be/LLzujr-rgkI
-https://youtu.be/pxtpI73SkQg
-https://youtu.be/RTKxxeOLknw
-https://youtu.be/62rIHMDGpso
-https://youtu.be/Dqf7AF4m3Ic
-https://youtu.be/Cl27OHI_Cf4
-https://youtu.be/xXbDF5vVquY
-https://youtu.be/Q4tsozhDUJI
-https://youtu.be/TUMG7ujRNrE
-https://youtu.be/6QUr8fX-cRI
-https://youtu.be/_l9juBv-9RI
-https://youtu.be/VrhwC7iv4qE
-https://youtu.be/OM51aVRZy2s
-https://youtu.be/JMv89pzXVg8
-https://youtu.be/d-xr51nvvLk
-https://youtu.be/q31NCj3bYz4
-https://youtu.be/8twoSqZT5ZU
-https://youtu.be/4DD9_02ASv0
-https://youtu.be/sGrdxo27QJs
-https://youtu.be/EaAFyKL43hw
-https://youtu.be/Srkb0a4zDoE
-https://youtu.be/bMiwqSctxhc
-https://youtu.be/v0hq5rJJqJI
-https://youtu.be/T37pKlMgSMU
-https://youtu.be/4Bq2pJnJ8kg
-https://youtu.be/l5aQuay7DyQ
-https://youtu.be/mhWMxCVxxqo
-https://youtu.be/apCvAKupT_o
-https://youtu.be/lEmnQeyfNUw
-https://youtu.be/-YK-K8j5fec
-https://youtu.be/4x-_iWjHknQ
-https://youtu.be/lbs5frRxhfE
-https://youtu.be/KnEEkwAoGR0
-https://youtu.be/jcYjXRDE88A
-https://youtu.be/kNKhAW3Cpl4
-https://youtu.be/dxwNb6iXj9o
-https://youtu.be/el5FI2fuUVc
-https://youtu.be/cM6DCnR6zDg
-https://youtu.be/XkjXJXLXdIc
-https://youtu.be/UcBhKRzbRzM
-https://youtu.be/bUHa7gOcEC0
-https://youtu.be/etupamDYQLs
-https://youtu.be/jZXOtybRiYk
-https://youtu.be/nyFR44ZaShM
-https://youtu.be/iHscmlQvKso
-https://youtu.be/2Ta5M3Zx7Rk
-https://youtu.be/sfJcOdnxPWM
-https://youtu.be/370ZwY6cwew
-https://youtu.be/yfARXbaOLAA
-https://youtu.be/oRZ1AY_mWxI
-https://youtu.be/pw2om_PwuEQ
-https://youtu.be/rlZ-RgA43dA
-https://youtu.be/kBrZo_8_mrs
-https://youtu.be/gqjSBNlJSck
-https://youtu.be/SQlWt7OpdrQ
-https://youtu.be/INqJzF9YP24
-https://youtu.be/gMxlUuF_YuI
-https://youtu.be/R3RoFVqV_4E
-https://youtu.be/pEnnKaIxlVY
-https://youtu.be/QTznMH90hK8
-https://youtu.be/_PAVe-CbzYU
-https://youtu.be/KJO6oIbkzKE
-https://youtu.be/wKRUfo1-GhY
-https://youtu.be/yjYGcEQGiUk
-https://youtu.be/BVwn06k6wIQ
-https://youtu.be/WyaEmB_cBoY
-https://music.apple.com/jp/song/465036421
-https://music.apple.com/jp/song/465036436
-https://music.apple.com/jp/song/465036441
-https://music.apple.com/jp/song/465036451
-https://music.apple.com/jp/song/465036475
-https://music.apple.com/jp/song/465036479
-https://music.apple.com/jp/song/465036488
-https://music.apple.com/jp/song/604897121
-https://music.apple.com/jp/song/604897126
-https://music.apple.com/jp/song/604897127
-https://music.apple.com/jp/song/604897169
-https://music.apple.com/jp/song/604897170
-https://music.apple.com/jp/song/604897174
-https://music.apple.com/jp/song/604897183
-https://music.apple.com/jp/song/604897188
-https://music.apple.com/jp/song/815524996
-https://music.apple.com/jp/song/815524961
-https://music.apple.com/jp/song/815524967
-https://music.apple.com/jp/song/815524971
-https://music.apple.com/jp/song/815524972
-https://music.apple.com/jp/song/815524974
-https://music.apple.com/jp/song/815524975
-https://music.apple.com/jp/song/815524976
-https://music.apple.com/jp/song/815524983
-https://music.apple.com/jp/song/815524988
-https://music.apple.com/jp/song/815524992
-https://music.apple.com/jp/song/947213293
-https://music.apple.com/jp/song/947213299
-https://music.apple.com/jp/song/947213304
-https://music.apple.com/jp/song/947213312
-https://music.apple.com/jp/song/947213314
-https://music.apple.com/jp/song/947213316
-https://music.apple.com/jp/song/947213322
-https://music.apple.com/jp/song/947213327
-https://music.apple.com/jp/song/947213329
-https://music.apple.com/jp/song/947213334
-https://music.apple.com/jp/song/1435143277
-https://music.apple.com/jp/song/1435143279
-https://music.apple.com/jp/song/1435143280
-https://music.apple.com/jp/song/1435143463
-https://music.apple.com/jp/song/1435143464
-https://music.apple.com/jp/song/1435143466
-https://music.apple.com/jp/song/1435143467
-https://music.apple.com/jp/song/1435143468
-https://music.apple.com/jp/song/1411269275
-https://music.apple.com/jp/song/1411269276
-https://music.apple.com/jp/song/689900752
-https://music.apple.com/jp/song/961943256
-https://music.apple.com/jp/song/465036495
-https://music.apple.com/jp/song/1294972589
-https://music.apple.com/jp/song/1294972602
+
+// ── TONE 이전 (대표곡만) ──
+https://youtu.be/IddDMuyeIww  // Stay With Me Tonight (2005)
+https://music.apple.com/jp/song/465036495  // Somebody To Love - 원곡 대신 TONE(2011) 2011 Version
+https://youtu.be/_CZDRgcKpnM  // Sky (2006)
+https://music.apple.com/jp/song/1294972589  // どうして君を好きになってしまったんだろう? - FINE COLLECTION(2017) 재녹음
+https://music.apple.com/jp/song/1294972602  // Bolero - FINE COLLECTION(2017) 재녹음
+https://youtu.be/LLzujr-rgkI  // Stand by U (2009)
+https://youtu.be/pxtpI73SkQg  // Share The World -RED OCEAN Ver.- (2026 재녹음)
+
+// ── TONE (2011) ──
+https://youtu.be/Dqf7AF4m3Ic  // B.U.T (BE-AU-TY)
+https://youtu.be/Cl27OHI_Cf4  // Superstar (공식 영상이 짧은 버전뿐)
+https://youtu.be/4DD9_02ASv0  // Duet
+https://music.apple.com/jp/song/465036421  // I Think U Know
+https://music.apple.com/jp/song/465036436  // Thank you my girl
+https://music.apple.com/jp/song/465036441  // Telephone
+https://music.apple.com/jp/song/465036451  // Back to Tomorrow
+https://music.apple.com/jp/song/465036475  // シアワセ色の花
+https://music.apple.com/jp/song/465036479  // Easy Mind
+https://music.apple.com/jp/song/465036488  // Weep
+
+// ── TIME (2013) ──
+https://youtu.be/RTKxxeOLknw  // STILL
+https://youtu.be/62rIHMDGpso  // ANDROID
+https://youtu.be/TUMG7ujRNrE  // In Our Time
+https://youtu.be/VrhwC7iv4qE  // Winter Rose
+https://music.apple.com/jp/song/604897121  // Fated
+https://music.apple.com/jp/song/604897126  // 逢いたくて逢いたくてたまらない
+https://music.apple.com/jp/song/604897127  // One More Thing
+https://music.apple.com/jp/song/604897169  // I Know
+https://music.apple.com/jp/song/604897170  // Y3K
+https://music.apple.com/jp/song/604897174  // BLINK
+https://music.apple.com/jp/song/604897183  // One and Only One
+https://music.apple.com/jp/song/604897188  // Rat Tat Tat
+
+// ── TREE (2014) ──
+https://youtu.be/_l9juBv-9RI  // SCREAM
+https://youtu.be/6QUr8fX-cRI  // OCEAN
+https://youtu.be/xXbDF5vVquY  // Very Merry Xmas
+https://music.apple.com/jp/song/815524996  // I love you
+https://music.apple.com/jp/song/815524961  // Champion
+https://music.apple.com/jp/song/815524967  // Breeding Poison
+https://music.apple.com/jp/song/815524971  // 愛をもっと
+https://music.apple.com/jp/song/815524972  // Cheering
+https://music.apple.com/jp/song/815524974  // Good Days
+https://music.apple.com/jp/song/815524975  // Hide & Seek
+https://music.apple.com/jp/song/815524976  // 信じるまま
+https://music.apple.com/jp/song/815524983  // Crazy Crazy Crazy
+https://music.apple.com/jp/song/815524988  // TREE OF LIFE
+https://music.apple.com/jp/song/815524992  // Good-bye for Now
+
+// ── WITH (2014) ──
+https://youtu.be/JMv89pzXVg8  // Spinning
+https://youtu.be/d-xr51nvvLk  // Time Works Wonders
+https://youtu.be/Q4tsozhDUJI  // Chandelier
+https://youtu.be/q31NCj3bYz4  // Sweat
+https://music.apple.com/jp/song/947213293  // Believe In U
+https://music.apple.com/jp/song/947213299  // DIRT
+https://music.apple.com/jp/song/947213304  // I just can't quit myself
+https://music.apple.com/jp/song/947213312  // Baby, don't cry
+https://music.apple.com/jp/song/947213314  // Answer
+https://music.apple.com/jp/song/947213316  // Calling
+https://music.apple.com/jp/song/947213322  // Special One
+https://music.apple.com/jp/song/947213327  // With Love
+https://music.apple.com/jp/song/947213329  // Christmas is loving
+https://music.apple.com/jp/song/947213334  // Refuse to lose
+
+// ── 2013~2015 싱글 ──
+https://youtu.be/OM51aVRZy2s  // White (Very Merry Xmas 싱글)
+https://music.apple.com/jp/song/689900752  // Disvelocity (SCREAM 싱글)
+https://youtu.be/8twoSqZT5ZU  // サクラミチ (2015)
+https://music.apple.com/jp/song/961943256  // 君のいない夜 (サクラミチ 싱글)
+
+// ── TOMORROW (2018) ──
+https://youtu.be/sGrdxo27QJs  // Reboot
+https://youtu.be/EaAFyKL43hw  // Road
+https://youtu.be/WyaEmB_cBoY  // Begin ~Again Version~ (원곡 Begin 대신)
+https://music.apple.com/jp/song/1435143277  // Make A Change
+https://music.apple.com/jp/song/1435143279  // Yippie Ki Yay
+https://music.apple.com/jp/song/1435143280  // Showtime
+https://music.apple.com/jp/song/1435143463  // Get going
+https://music.apple.com/jp/song/1435143464  // Jungle
+https://music.apple.com/jp/song/1435143466  // Trigger
+https://music.apple.com/jp/song/1435143467  // Electric Love
+https://music.apple.com/jp/song/1435143468  // This is my love
+
+// ── 2018 싱글 ──
+https://music.apple.com/jp/song/1411269275  // Drop (Road 싱글)
+https://music.apple.com/jp/song/1411269276  // In A Different Life (Road 싱글)
+https://youtu.be/_PAVe-CbzYU  // DAISUKIDATTA (Jealous 싱글)
+
+// ── XV (2019) ──
+https://youtu.be/Srkb0a4zDoE  // Hello
+https://youtu.be/bMiwqSctxhc  // Manipulate
+https://youtu.be/v0hq5rJJqJI  // Hot Sauce
+https://youtu.be/T37pKlMgSMU  // Six in the morning
+https://youtu.be/4Bq2pJnJ8kg  // Hot Hot Hot
+https://youtu.be/l5aQuay7DyQ  // Master
+https://youtu.be/mhWMxCVxxqo  // MEKAKUSHI
+https://youtu.be/apCvAKupT_o  // Everyday
+https://youtu.be/lEmnQeyfNUw  // HOTARUNO NAMIDA
+https://youtu.be/-YK-K8j5fec  // Crimson Saga
+https://youtu.be/4x-_iWjHknQ  // Guilty
+https://youtu.be/lbs5frRxhfE  // Mirrors
+https://youtu.be/KnEEkwAoGR0  // Jealous
+https://youtu.be/jcYjXRDE88A  // YUKIFURUYORUNO BALLAD
+https://youtu.be/kNKhAW3Cpl4  // Pay it forward
+
+// ── まなざし 싱글 (2020) ──
+https://youtu.be/KJO6oIbkzKE  // まなざし
+https://youtu.be/wKRUfo1-GhY  // Your Song
+
+// ── Epitaph (2022) ──
+https://youtu.be/SQlWt7OpdrQ  // Epitaph ~for the future~
+https://youtu.be/INqJzF9YP24  // Like Snow-White
+https://youtu.be/gMxlUuF_YuI  // Small Talk
+https://youtu.be/R3RoFVqV_4E  // MAHOROBA
+https://youtu.be/pEnnKaIxlVY  // Storm chaser
+https://youtu.be/QTznMH90hK8  // Light My Moon Like THIS
+
+// ── ZONE (2024) ──
+https://youtu.be/dxwNb6iXj9o  // T.R.H.M
+https://youtu.be/el5FI2fuUVc  // ON MY RADAR
+https://youtu.be/cM6DCnR6zDg  // PARTY LIKE MADONNA
+https://youtu.be/XkjXJXLXdIc  // SWEET SURRENDER
+https://youtu.be/UcBhKRzbRzM  // PARFUM
+https://youtu.be/bUHa7gOcEC0  // FRESH
+https://youtu.be/etupamDYQLs  // うまく言えずにごめんね
+https://youtu.be/jZXOtybRiYk  // LIVE YOUR LIFE
+https://youtu.be/nyFR44ZaShM  // IT'S TRUE IT'S HERE
+https://youtu.be/iHscmlQvKso  // DAMN GOOD
+https://youtu.be/2Ta5M3Zx7Rk  // ARK
+https://youtu.be/sfJcOdnxPWM  // DEAREST
+https://youtu.be/370ZwY6cwew  // UTSUROI
+https://youtu.be/yfARXbaOLAA  // The Reflex
+https://youtu.be/oRZ1AY_mWxI  // PARALLEL PARALLEL
+https://youtu.be/pw2om_PwuEQ  // No Sympathy
+https://youtu.be/rlZ-RgA43dA  // Lime & Lemon
+https://youtu.be/kBrZo_8_mrs  // Sentimental Mood
+https://youtu.be/gqjSBNlJSck  // Forever Love -ZONE Ver.-
+
+// ── 2025~ 싱글 ──
+https://youtu.be/yjYGcEQGiUk  // 月の裏で会いましょう (2025)
+https://youtu.be/BVwn06k6wIQ  // IDENTITY (2026)
 
 # 윤호 솔로
-https://youtu.be/9_gmjmIqA4M
-https://youtu.be/U9A2q3O9uMk
-https://youtu.be/RgCtdpIvWgE
-https://youtu.be/s8YUmEeFZAI
-https://youtu.be/iMn3MEXn35E
-https://youtu.be/h6H0x1aMZ5s
-https://youtu.be/SQJ2W7WCg_E
-https://youtu.be/ylUX9pfdBbs
-https://youtu.be/F_Lxwa4p8cw
-https://youtu.be/8HGVWIvai3c
-https://youtu.be/1EPmNqlbDnk
-https://youtu.be/16uNrUrtWVc
-https://youtu.be/szZq9FGIeSY
-https://youtu.be/-SB1P2KoIsw
-https://youtu.be/usk5I8-_oyM
-https://youtu.be/aUbefljlVW8
-https://youtu.be/ncRWxI3oD8k
-https://youtu.be/Pjnk_lKQuqU
-https://youtu.be/TQNtH-4ruGE
-https://youtu.be/ciYSctwotMM
-https://youtu.be/Q5r9xtGvmUs
-https://youtu.be/qYCnGJPgqTk
-https://youtu.be/9NTiPVYS6cI
-https://youtu.be/vqj2amXFKg0
-https://youtu.be/DY97fKYXuPM
-https://youtu.be/NsndQS7MGFs
-https://youtu.be/pMFjDiue4f4
-https://youtu.be/2CsQyB-Psys
-https://youtu.be/sjNJYmRH8Mo
-https://youtu.be/LZk5FS2h6tU
-https://youtu.be/Fgmd6oubLxg
-https://youtu.be/-tu9cYjCcwI
-https://youtu.be/SaXwaQQbQbQ
-https://youtu.be/qkjhf3uByXw
-https://youtu.be/8JU2mmI_k10
-https://youtu.be/S_0Xg6OZWjA
-https://youtu.be/VGj91QlzNco
-https://youtu.be/J7uwwQEdHnM
-https://youtu.be/1255a5WarAU
-https://youtu.be/UeFyrkkV1fI
-https://youtu.be/erX0QTiMaDk
-https://youtu.be/0FjYH9XSJ_k
-https://youtu.be/dATWdSytdOc
-https://youtu.be/r-Rz_BEO4JE
+
+// ── True Colors (2019) ──
+https://youtu.be/9_gmjmIqA4M  // Follow
+https://youtu.be/U9A2q3O9uMk  // Blue Jeans
+https://youtu.be/RgCtdpIvWgE  // Swing
+https://youtu.be/s8YUmEeFZAI  // 불러 Hit Me Up
+https://youtu.be/iMn3MEXn35E  // 왜 Why
+https://youtu.be/h6H0x1aMZ5s  // Change The World
+
+// ── NOIR (2021) ──
+https://youtu.be/SQJ2W7WCg_E  // Time Machine
+https://youtu.be/ylUX9pfdBbs  // Thank U
+https://youtu.be/F_Lxwa4p8cw  // Loco (House Party)
+https://youtu.be/8HGVWIvai3c  // Need You Right Now
+https://youtu.be/1EPmNqlbDnk  // 불면 (不眠; La Rosa)
+
+// ── Reality Show (2022) ──
+https://youtu.be/16uNrUrtWVc  // Wannabe
+https://youtu.be/szZq9FGIeSY  // Vuja De
+https://youtu.be/-SB1P2KoIsw  // Tarantino
+https://youtu.be/usk5I8-_oyM  // Relax
+https://youtu.be/aUbefljlVW8  // Spotlight
+https://youtu.be/ncRWxI3oD8k  // Curtain
+
+// ── I-KNOW (정규 1집) ──
+https://youtu.be/Pjnk_lKQuqU  // Set In Stone
+https://youtu.be/TQNtH-4ruGE  // Body Language
+https://youtu.be/ciYSctwotMM  // Stretch
+https://youtu.be/Q5r9xtGvmUs  // Spotlight2
+https://youtu.be/qYCnGJPgqTk  // Waterfalls
+https://youtu.be/9NTiPVYS6cI  // Leader
+https://youtu.be/vqj2amXFKg0  // Premium
+https://youtu.be/DY97fKYXuPM  // Fever (창민 Fever와 구분돼 "Fever (윤호 솔로)"로 나와요)
+https://youtu.be/NsndQS7MGFs  // Let You Go
+https://youtu.be/pMFjDiue4f4  // 이륙 26 Take-off
+
+// ── Time's Tickin' 싱글 ──
+https://youtu.be/2CsQyB-Psys  // Time's Tickin'
+https://youtu.be/sjNJYmRH8Mo  // 보통의 이야기 An Ordinary Story
+
+// ── Midnight Magic 싱글 ──
+https://youtu.be/LZk5FS2h6tU  // Midnight Magic
+
+// ── U KNOW Y (Tied Ship은 공식 음원이 없어 뺌) ──
+https://youtu.be/Fgmd6oubLxg  // Burning Down
+https://youtu.be/-tu9cYjCcwI  // Tattoos & High Heels
+https://youtu.be/SaXwaQQbQbQ  // BANG!
+https://youtu.be/qkjhf3uByXw  // T-Style
+https://youtu.be/8JU2mmI_k10  // Santa Revolution
+
+// ── 일본 솔로 ──
+https://youtu.be/S_0Xg6OZWjA  // ジレンマ
+https://youtu.be/VGj91QlzNco  // 君がいる
+https://youtu.be/J7uwwQEdHnM  // Biscuit (君がいる 싱글)
+https://youtu.be/1255a5WarAU  // 君は先へ行く
+https://youtu.be/UeFyrkkV1fI  // Refill (君は先へ行く)
+https://youtu.be/erX0QTiMaDk  // ナイフ (君は先へ行く)
+https://youtu.be/0FjYH9XSJ_k  // Shake it like THIS (君は先へ行く)
+https://youtu.be/dATWdSytdOc  // Easy to know (君は先へ行く)
+https://youtu.be/r-Rz_BEO4JE  // サイレン (君は先へ行く)
 
 # 창민 솔로
-https://youtu.be/-sKqPjhSiq0
-https://youtu.be/vfVZOm0OmRE
-https://youtu.be/OTferbiGwuM
-https://youtu.be/7EznLVW2vcw
-https://youtu.be/o6AYn9RHoj4
-https://youtu.be/wyseAlW5YJI
-https://youtu.be/XVwi2VF7_R4
-https://youtu.be/dg62eRVZ6PU
-https://youtu.be/JO-jX9fn97Q
-https://youtu.be/BJBI_txgMew
-https://youtu.be/24ETKBVvF0s
-https://youtu.be/MzzEQWKk4-A
-https://youtu.be/7XMkfsmNeNg
-https://youtu.be/CTwsQEkUh90
-https://youtu.be/0WiA2PuApvU
-https://youtu.be/Q1mqxQl4SbQ
-https://youtu.be/E96Ft2LpeAg
-https://youtu.be/tPcTJ_C7Y0w
-https://youtu.be/LvNUCqHvjeI
-https://youtu.be/CCODvb5wGLc
-https://youtu.be/s-QkUbZAOPg
-https://youtu.be/mfSU080-TMU
-https://youtu.be/xWGmx1CB7TQ
-https://youtu.be/qnsio3xIslY
-https://youtu.be/yNKv1NFvDy0
-https://youtu.be/_ISMykqPOho
-https://youtu.be/ZZv2jqfW0Rk
-https://youtu.be/spjDDrxT7Lw
-https://youtu.be/1ePt1cDmeBw
-https://youtu.be/ZYFPN-lNQn0
-https://youtu.be/chJWbAg7GxY
-https://youtu.be/CMDn9DWJZOo
-https://youtu.be/6_OVavVLrwg
-https://youtu.be/6OI_tThl22A
+
+// ── Chocolate (미니 1집, 2020) ──
+https://youtu.be/-sKqPjhSiq0  // Chocolate
+https://youtu.be/vfVZOm0OmRE  // High Heels
+https://youtu.be/OTferbiGwuM  // Lie
+https://youtu.be/7EznLVW2vcw  // Piano
+https://youtu.be/o6AYn9RHoj4  // Me, Myself & I
+https://youtu.be/wyseAlW5YJI  // No Tomorrow
+
+// ── Devil (미니 2집, 2022) ──
+https://youtu.be/XVwi2VF7_R4  // Devil
+https://youtu.be/dg62eRVZ6PU  // Maniac
+https://youtu.be/JO-jX9fn97Q  // Fever (윤호 Fever와 구분돼 "Fever (창민 솔로)"로 나와요)
+https://youtu.be/BJBI_txgMew  // Alien
+https://youtu.be/24ETKBVvF0s  // Dirty Dancing
+https://youtu.be/MzzEQWKk4-A  // Airplane Mode
+
+// ── All Of My Life (미니 3집, 2026) ──
+https://youtu.be/7XMkfsmNeNg  // All Of My Life
+https://youtu.be/CTwsQEkUh90  // Hot Blood
+https://youtu.be/0WiA2PuApvU  // The Low
+https://youtu.be/Q1mqxQl4SbQ  // Yeah We Go
+https://youtu.be/E96Ft2LpeAg  // Sleeping By The Phone
+https://youtu.be/tPcTJ_C7Y0w  // 99 (Boiling Point)
+
+// ── SM STATION ──
+https://youtu.be/LvNUCqHvjeI  // All That Love
+https://youtu.be/CCODvb5wGLc  // HYBRID (with 하현우)
+
+// ── Human (일본, 2021) ──
+https://youtu.be/s-QkUbZAOPg  // Don't Let Me Down
+https://youtu.be/mfSU080-TMU  // Human
+https://youtu.be/xWGmx1CB7TQ  // You Light My Moon
+https://youtu.be/qnsio3xIslY  // もう愛してると言えない
+https://youtu.be/yNKv1NFvDy0  // Put Your Records On
+https://youtu.be/_ISMykqPOho  // Over
+
+// ── Close To You (일본) ──
+https://youtu.be/ZZv2jqfW0Rk  // Into The Water
+https://youtu.be/spjDDrxT7Lw  // 道程
+https://youtu.be/1ePt1cDmeBw  // Oh No!
+https://youtu.be/ZYFPN-lNQn0  // Rock with U
+https://youtu.be/chJWbAg7GxY  // Gold Dust
+https://youtu.be/CMDn9DWJZOo  // Admit it, You Love it
+https://youtu.be/6_OVavVLrwg  // 木枯らしが届く頃に
+
+// ── My Bad 싱글 (2025) ──
+https://youtu.be/6OI_tThl22A  // My Bad
